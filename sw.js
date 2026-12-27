@@ -1,7 +1,7 @@
 // Service worker: تنبيهات + تخزين هيكل التطبيق عشان يفتح من غير نت.
-// workora54: cache bust — old shell (fixed-header CSS) must never be served again.
-const CACHE="attendance-shell-workora54";
-const SHELL=["./","index.html","app.js?v=workora54","config.js?v=workora54","manifest.webmanifest","workora-icon-192.png","workora-icon-512.png","favicon-32.png"];
+// workora55: cache bust — old shell (fixed-header CSS) must never be served again.
+const CACHE="attendance-shell-workora55";
+const SHELL=["./","index.html","app.js?v=workora55","config.js?v=workora55","manifest.webmanifest","workora-icon-192.png","workora-icon-512.png","favicon-32.png"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()));
 });
