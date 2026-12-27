@@ -1,15 +1,12 @@
+// WORKORA production config — swap in as public/config.js ONLY at
+// production deploy time (same code as staging, this file differs).
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBiGFMnms10_suHXVwwWaVn6GxIcudafnk",
-  authDomain: "attendance-app-staging-hr.firebaseapp.com",
-  projectId: "attendance-app-staging-hr",
-  storageBucket: "attendance-app-staging-hr.firebasestorage.app",
-  messagingSenderId: "832093836040",
-  appId: "1:832093836040:web:5d8ec505717e221cee52bd"
+  apiKey: "AIzaSyAeLKUDtxjyF6GQ-KUC0uBBoxpvy25A-xg",
+  authDomain: "attendance-app-ba9aa.firebaseapp.com",
+  projectId: "attendance-app-ba9aa",
+  storageBucket: "attendance-app-ba9aa.firebasestorage.app",
+  messagingSenderId: "273137336563",
+  appId: "1:273137336563:web:dc2198698ee17b9d70f786"
 };
-// Backend flag (workora56): true = sensitive ops go through deployed Cloudflare
-// Backend; Firestore Rules deny direct client writes for those ops (Backend-only).
-// Owner UI unchanged either way; owner never sees Backend.
 window.WORKORA_USE_BACKEND = true;
-// Backend URL, e.g. "https://workora-backend-staging.<subdomain>.workers.dev" (Cloudflare)
-// Empty = use Cloud Functions callable path instead.
-window.WORKORA_BACKEND_URL = "https://workora-backend-staging.mahmoudmbsalem.workers.dev";
+window.WORKORA_BACKEND_URL = "https://workora-backend-production.mahmoudmbsalem.workers.dev";
