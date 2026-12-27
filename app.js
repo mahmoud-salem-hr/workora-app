@@ -25,7 +25,7 @@ async function callBackend(name,data){
  const r=await fn(data); return r.data;
 }
 function requireCompany(){if(window.WORKORA_USE_BACKEND&&!(myProfile&&myProfile.companyId))throw new Error(ownerT("الحساب ده مش مربوط بشركة، كلم المالك يربط الحساب الأول","Account is not linked to a company; ask the owner to link it first"));return true;}
-// workora61 helpers
+// workora62 helpers
 function myBranch(){return (cache.branches||[]).find(b=>b.id===(myProfile&&myProfile.branchId))||null;}
 function workLoc(){const b=myBranch();if(b&&b.location&&b.location.lat!=null&&b.location.lng!=null)return{lat:b.location.lat,lng:b.location.lng,radius:b.location.radius||50,placeName:b.name};return settings&&settings.lat!=null?settings:null;}
 async function branchRecordCall(payload){requireCompany();if(!window.WORKORA_USE_BACKEND)throw new Error(ownerT("العملية دي لازم تتم من الخادم","This operation requires the backend"));return callBackend("workoraBranchRecord",{companyId:myProfile.companyId,...payload});}
@@ -42,7 +42,10 @@ function toggleWorkoraTheme(){const n=workoraTheme()==="dark"?"light":"dark";doc
 const ICONS={gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-3.1 3.9M6.6 6.6A13.3 13.3 0 0 0 2 12s3.5 8 10 8c1.5 0 2.9-.4 4.1-1M3 3l18 18"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>',leave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></svg>',wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>',map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18.3-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-2.7z"/><path d="M12 9v4M12 17h.01"/></svg>',bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',bellOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 2 .5 3.7 1.1 5M6.3 6.3C6.1 7 6 7.5 6 8c0 7-3 9-3 9h14"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0M2 2l20 20"/></svg>',camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',offline:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.6a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M2 8.8a16 16 0 0 1 4.2-2.7M22 8.8a16 16 0 0 0-9-3.6M12 20h.01M2 2l20 20"/></svg>',edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.9 2.9 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>',chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-7"/></svg>',user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'};
 function icon(n,c){return `<span class="ic ${c||""}" aria-hidden="true">${ICONS[n]||""}</span>`;}
 const TAB_ICONS={archive:"inbox",branches:"building",home:"home",employees:"users",schedule:"calendar",requests:"inbox",leaves:"leave",payroll:"wallet",map:"map",chat:"chat",settings:"gear",mydata:"user",month:"chart",myrequests:"inbox"};
-function brandHTML(){return `<div class="brandmark" dir="ltr"><img class="applogo" src="logo.svg" alt="WORKORA"><div class="wordmark">WORKORA</div><div class="tagline">People. Operations. One Platform.</div></div>`;}
+function escHtmlEarly(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function cachedCompanyName(username){try{return localStorage.getItem("workora-company-name:"+String(username||"").trim().toLowerCase())||"";}catch(e){return "";}}
+function rememberCompanyName(username,name){try{if(username&&name)localStorage.setItem("workora-company-name:"+String(username).trim().toLowerCase(),String(name).slice(0,80));}catch(e){}}
+function brandHTML(companyName){const name=String(companyName||"").trim()||"WORKORA";return `<div class="brandmark" dir="ltr"><img class="applogo" src="logo.svg" alt="WORKORA"><div class="wordmark" id="brandWordmark" dir="auto">${escHtmlEarly(name)}</div><div class="tagline">People. Operations. One Platform.</div></div>`;} // workora62 company name on login loading, same style, WORKORA fallback
 
 const STR={
 eg:{appTitle:"WORKORA",loading:"بيحمّل التطبيق…",currency:"ج",minutes:"دقيقة",hours:"ساعة",durHour1:"ساعة",durHour2:"ساعتين",durHours:"ساعات",durMin1:"دقيقة",durMin2:"دقيقتين",durMins:"دقايق",durAnd:"و",seconds:"ثانية",meter:"متر",
@@ -341,7 +344,7 @@ const todayKey=()=>dateKey(new Date());
 function payrollCycleKey(dateStr){const[y,m,d]=(dateStr||todayKey()).split("-").map(Number);if(d<26)return y+"-"+pad(m);return m===12?(y+1)+"-01":y+"-"+pad(m+1);}
 function payrollCycleRange(month){const[y,m]=month.split("-").map(Number);const start=m===1?(y-1)+"-12-26":y+"-"+pad(m-1)+"-26";const end=month+"-26";return{start,end,closeDate:month+"-25",days:Math.round((Date.parse(end)-Date.parse(start))/86400000)};}
 function inPayrollCycle(dateStr,month){if(!dateStr)return false;const r=payrollCycleRange(month);return dateStr>=r.start&&dateStr<r.end;}
-function adjustmentInCycle(a,month){return a.date?inPayrollCycle(a.date,month):a.month===month;} // workora61: date decides cycle (26->25), stale month tag cannot move an advance
+function adjustmentInCycle(a,month){return a.date?inPayrollCycle(a.date,month):a.month===month;} // workora62: date decides cycle (26->25), stale month tag cannot move an advance
 const monthKey=()=>payrollCycleKey();
 const SHIFTS={morning:{get label(){return t("shiftMorning");},start:11,end:21},evening:{get label(){return t("shiftEvening");},start:16,end:26}};
 // Manager shifts (Mahmoud 2026-12-24): codes 2/3/4/OFF instead of O/C,
@@ -361,11 +364,11 @@ let ownerSelectedBranchId=null,ownerMapBranchId=null,branchModal=null,editBranch
 let chatRoom="managers",chatDrafts={managers:"",branch:""},reqDraft={type:"late",date:"",reason:""},seenChat=new Set(),firstChatLoad={managers:true,branch:true},chatScrollBottom=true;
 let employeesPage="list",employeeDetailId=null,editDrafts={},addDraft={},editSavedMsg="",editSelectedId=null;
 let schedWeekOffset=0;
-let mgrSchedWeekOffset=0; // workora61: declared early so ui-state restore can set it
+let mgrSchedWeekOffset=0; // workora62: declared early so ui-state restore can set it
 let archiveBranchId=null,archiveEmployeeId=null;
 let schedDirty=false,schedSaveHandler=null;
 
-// ---------- workora61: الريفريش يرجعك نفس المكان ----------
+// ---------- workora62: الريفريش يرجعك نفس المكان ----------
 // Mahmoud 2026-12-27: refresh updates data only — same page, same
 // sub-state (chat room, payroll month/branch filter, employees subpage,
 // schedule week, requests filter, expanded rows, branch modal) and same
@@ -373,9 +376,9 @@ let schedDirty=false,schedSaveHandler=null;
 // and explicit logout clears it. Restore happens before the first render
 // (splash stays up), so there is no flash to home; listeners then refresh
 // the data in place and pending scroll restore re-applies as content grows.
-// workora61-ui-state-start
+// workora62-ui-state-start
 let uiScrollByTab={},uiChatScroll={managers:null,branch:null};
-// workora61: form drafts survive refresh (Mahmoud: data typed in add-branch
+// workora62: form drafts survive refresh (Mahmoud: data typed in add-branch
 // modal vanished on refresh, only the place came back). Every editable
 // control in #view is captured on input/change into the per-uid ui-state
 // and restored after each render, keyed by page context + control id so
@@ -549,7 +552,7 @@ function restoreUiStateFor(uid){
  if(hashTab&&tabsFor().some(([k])=>k===hashTab)){tab=hashTab;if(tab==="chat")enterChatScroll();queueScrollRestore(0);return true;}
  queueScrollRestore(0);return false;
 }
-// workora61-ui-state-end
+// workora62-ui-state-end
 try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
 window.addEventListener("scroll",()=>{if(!myProfile||uiRestoreScroll!=null)return;uiScrollByTab[tab]=Math.max(0,Math.round(window.scrollY||0));scheduleSaveUiState();},{passive:true});
 ["wheel","touchmove"].forEach(ev=>window.addEventListener(ev,()=>{uiRestoreScroll=null;},{passive:true}));
@@ -658,7 +661,7 @@ function addDays(dateStr,n){const d=new Date(dateStr+"T00:00:00");d.setDate(d.ge
 function weekDates(weekStart){return[0,1,2,3,4,5,6].map(i=>addDays(weekStart,i));}
 function scheduleDoc(uid,dateStr){
  const ws=weekStartOf(dateStr);
- return cache.schedules.find(x=>x.uid===uid&&x.weekStart===ws&&(!myProfile||!myProfile.companyId||x.companyId===myProfile.companyId)&&(isOwner()||uid===(me&&me.uid)||!myProfile.branchId||x.branchId===myProfile.branchId))||null; // workora61 schedule isolation
+ return cache.schedules.find(x=>x.uid===uid&&x.weekStart===ws&&(!myProfile||!myProfile.companyId||x.companyId===myProfile.companyId)&&(isOwner()||uid===(me&&me.uid)||!myProfile.branchId||x.branchId===myProfile.branchId))||null; // workora62 schedule isolation
 }
 function scheduleFor(profile,dateStr){
  const doc=scheduleDoc(profile.id,dateStr);
@@ -692,7 +695,7 @@ function workDateFor(profile,now=new Date()){
 function isOffDay(profile,dateStr){return scheduleFor(profile,dateStr)==="off";}
 function leaveOn(uid,dateStr){return cache.leaves.find(l=>l.uid===uid&&l.date===dateStr);}
 function isWeeklyLeave(lv){return !!lv&&lv.leaveType==="weekly";}
-// workora61-leave-balance-start
+// workora62-leave-balance-start
 // Annual leave balance (رصيد الإجازة السنوية): entitlement is per-person
 // override (membership) -> company default -> 21 days. Used = distinct
 // annual-leave dates in the calendar year (leave records + approved leave
@@ -732,7 +735,7 @@ function leaveBalanceCardHTML(u){
   </div>
   <p class="muted">${ownerT("المستخدم بيتحسب من أيام الإجازة السنوية المسجلة والمحجوزة في السنة دي.","Used counts recorded/booked annual leave days this year.")}</p></div>`;
 }
-// workora61-leave-balance-end
+// workora62-leave-balance-end
 function trackingAllowed(profile,now=new Date()){
  const wd=workDateFor(profile,now);
  if(isOffDay(profile,wd)||leaveOn(profile.id,wd))return{ok:false,reason:t("trackLeave")};
@@ -779,10 +782,10 @@ function registerNotificationWorker(){
  const hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(!hadController)return;
-  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora61")return;sessionStorage.setItem("workora-sw-reloaded","workora61");}catch(e){}
+  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora62")return;sessionStorage.setItem("workora-sw-reloaded","workora62");}catch(e){}
   location.reload();
  },{once:true});
- return navigator.serviceWorker.register("sw.js?v=workora61",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
+ return navigator.serviceWorker.register("sw.js?v=workora62",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
 }
 function notificationButtonHTML(){
  const active=notificationsActive();
@@ -908,7 +911,7 @@ function overtimeCounts(profile,dateStr){
 }
 let overtimeAttempted=new Map(),overtimeTimer=null;
 let overtimeRunning=false;
-// workora61: a locally-created request that the server accepted must stay
+// workora62: a locally-created request that the server accepted must stay
 // visible until a snapshot actually contains it. The bucket snapshots in
 // listen() rebuild cache.requests from the branch/legacy queries, which
 // used to wipe the optimistic insert -> the pending overtime request
@@ -943,7 +946,7 @@ async function ensureOvertimeRequestsInner(){
    if(!overtimeRequestEligible(att.checkIn,w.end.getTime(),workedUntil)||overtimeRequest(profile.id,att.date))continue;
    const key=profile.id+"_"+att.date;
    const lastTry=overtimeAttempted.get(key)||0;if(Date.now()-lastTry<5*60000)continue;
-   // workora61: scope from the authoritative membership, not the possibly
+   // workora62: scope from the authoritative membership, not the possibly
    // stale profile copy. A request written with a wrong/null branchId is
    // denied by Rules (or lands outside the manager's branch query), shows
    // locally for a moment, then disappears -- the flicker. No valid scope
@@ -1019,9 +1022,9 @@ function bindOfficialOccasions(){
  });
 }
 function salaryHistoryFor(profile){return (cache.salaryHistory||[]).filter(h=>h.uid===profile.id&&(!myProfile||!myProfile.companyId||h.companyId===myProfile.companyId)).sort((a,b)=>a.effectiveFrom.localeCompare(b.effectiveFrom));}
-function salaryBasisFor(profile,month){const hist=salaryHistoryFor(profile);if(!hist.length)return Number(profile.salary)||0;const last=payrollCycleRange(month).closeDate;const seg=hist.find(h=>last>=h.effectiveFrom&&(!h.effectiveTo||last<h.effectiveTo));return seg?seg.salaryMinor/100:0;} // workora61: future first segment (Sara eff. 2026-12-27) => Dec cycle basis/base/net 0, not fallback 9000
+function salaryBasisFor(profile,month){const hist=salaryHistoryFor(profile);if(!hist.length)return Number(profile.salary)||0;const last=payrollCycleRange(month).closeDate;const seg=hist.find(h=>last>=h.effectiveFrom&&(!h.effectiveTo||last<h.effectiveTo));return seg?seg.salaryMinor/100:0;} // workora62: future first segment (Sara eff. 2026-12-27) => Dec cycle basis/base/net 0, not fallback 9000
 function baseSalaryFor(profile,month){const hist=salaryHistoryFor(profile);if(!hist.length)return Number(profile.salary)||0;const{start,end,days}=payrollCycleRange(month);let exact=0;for(const h of hist){const from=h.effectiveFrom>start?h.effectiveFrom:start;const to=!h.effectiveTo||h.effectiveTo>end?end:h.effectiveTo;if(from<to){const d=Math.round((Date.parse(to)-Date.parse(from))/86400000);exact+=h.salaryMinor/100*d/days;}}return exact;}
-function lateTierDays(totalLateMin){return totalLateMin>60?1:totalLateMin>30?0.5:totalLateMin>10?0.25:0;} // workora61 rejected late: 11-30 quarter, 31-60 half, >60 full day
+function lateTierDays(totalLateMin){return totalLateMin>60?1:totalLateMin>30?0.5:totalLateMin>10?0.25:0;} // workora62 rejected late: 11-30 quarter, 31-60 half, >60 full day
 function monthSummary(profile,month){
  const salary=salaryBasisFor(profile,month);const base=baseSalaryFor(profile,month);
  const divisor=Number(settings?.divisor)||30, grace=Number(settings?.grace)||10, otRate=Number(settings?.overtime)||1.5;
@@ -1030,7 +1033,7 @@ function monthSummary(profile,month){
  const now=new Date();
  let earlyPermMin=0,earlyNoPermMin=0;let present=0,officialDays=0,officialPayAmt=0,absent=0,leaveDays=0,weeklyLeaveDays=0,lateCount=0,lateMin=0,earlyMin=0,otMin=0,unpaidDays=0,lateDedAmt=0,otPayAmt=0,earlyPermDedAmt=0,earlyNoPermDedAmt=0;
  const startKey=trackingStartKey(profile);
- // workora61: marked absence (غياب) deducts exactly 3 days for that date,
+ // workora62: marked absence (غياب) deducts exactly 3 days for that date,
  // replacing (never adding to) the automatic 1-day absence deduction.
  const markedAbsenceByDate=new Map();
  for(const a of cache.adjustments.filter(a=>a.uid===profile.id&&a.type==="absence"&&adjustmentInCycle(a,month)&&a.date))
@@ -1055,7 +1058,7 @@ function monthSummary(profile,month){
   const approved=t=>cache.requests.some(r=>r.uid===profile.id&&r.date===dk&&r.type===t&&r.status==="approved");
   const minPayDay=dayPay/w.minutes;
   if(att.checkIn){
-   // workora61 late policy (owner meeting): late is by request.
+   // workora62 late policy (owner meeting): late is by request.
    // Approved = with permission, hourly deduction as normal.
    // Rejected = without permission, tiered by total late minutes:
    // 11-30 quarter day, 31-60 half day, over 60 full day.
@@ -1085,8 +1088,9 @@ function monthSummary(profile,month){
  }
  const adj=cache.adjustments.filter(a=>a.uid===profile.id&&adjustmentInCycle(a,month));
  const sum=t=>adj.filter(a=>a.type===t).reduce((s,a)=>s+(Number(a.amount)||0),0);
- const lateAdjustment=sum("lateDeduction"); // workora61 manager in-month auditable adjustment (+/-)
- const absenceDed=absenceDeductionDays*dayPay, lateDed=Math.max(0,lateDedAmt+lateAdjustment), unpaidDed=unpaidDays*dayPay;
+ const lateAdjustment=sum("lateDeduction"); // workora62 manager in-month auditable adjustment (+/-)
+ const absenceAdjustment=sum("absenceDeduction"); // workora62 manager adjusts absence deduction like late (+/-)
+ const absenceDed=Math.max(0,absenceDeductionDays*dayPay+absenceAdjustment), lateDed=Math.max(0,lateDedAmt+lateAdjustment), unpaidDed=unpaidDays*dayPay;
  const earlyPermDed=earlyPermDedAmt, earlyNoPermDed=earlyNoPermDedAmt, earlyDed=earlyPermDed+earlyNoPermDed;
  const otPay=otPayAmt;
  const advances=sum("advance"),penalties=sum("penalty"),bonuses=sum("bonus");
@@ -1096,7 +1100,7 @@ function monthSummary(profile,month){
  const officialPay=officialPayAmt;
  const net=base-deductions+otPay+bonuses+officialPay;
  const _hist=salaryHistoryFor(profile);const _segDays=_hist.reduce((n,h)=>{const from=h.effectiveFrom>cycle.start?h.effectiveFrom:cycle.start;const to=!h.effectiveTo||h.effectiveTo>cycle.end?cycle.end:h.effectiveTo;return from<to?n+Math.round((Date.parse(to)-Date.parse(from))/86400000):n;},0);const prorated=_hist.length>0&&_segDays<cycle.days;
- return{isManager:isManagerProfile(profile),periodStart:cycle.start,periodEnd:cycle.closeDate,cycleDays:cycle.days,salaryDays:_segDays,prorated,salary,base,present,unpaidDays,earlyPermMin,earlyNoPermMin,officialDays,officialPay,absent,markedAbsent,absenceDeductionDays,leaveDays,weeklyLeaveDays,lateCount,lateMin,earlyMin,otMin,absenceDed,lateDed,lateAdjustment,earlyPermDed,earlyNoPermDed,earlyDed,unpaidDed,otPay,advances,advanceLimit,advanceRemaining,advanceOver,penalties,bonuses,deductions,net};
+ return{isManager:isManagerProfile(profile),periodStart:cycle.start,periodEnd:cycle.closeDate,cycleDays:cycle.days,salaryDays:_segDays,prorated,salary,base,present,unpaidDays,earlyPermMin,earlyNoPermMin,officialDays,officialPay,absent,markedAbsent,absenceDeductionDays,leaveDays,weeklyLeaveDays,lateCount,lateMin,earlyMin,otMin,absenceDed,lateDed,lateAdjustment,absenceAdjustment,earlyPermDed,earlyNoPermDed,earlyDed,unpaidDed,otPay,advances,advanceLimit,advanceRemaining,advanceOver,penalties,bonuses,deductions,net};
 }
 function summaryCards(s){
  return `<div class="grid">
@@ -1123,6 +1127,7 @@ function renderSetupNeeded(){
  <p class="sub">${t("setupNeeded")}</p>
  <div class="langpanel hidden" id="langPanel"><label>${t("langLabel")}</label>${langOptionsHTML()}</div></div>`;
  $("#gearBtn").onclick=()=>$("#langPanel").classList.toggle("hidden");
+ const _un=$("#username");if(_un)_un.addEventListener("input",()=>{const w=$("#brandWordmark");if(w)w.textContent=cachedCompanyName(_un.value)||"WORKORA";});
  bindLangOptions(document);
 }
 function renderAuth(managerExists){
@@ -1132,7 +1137,7 @@ function renderAuth(managerExists){
  <div class="card authcard">
   <button type="button" class="themebtn" data-theme-toggle onclick="toggleWorkoraTheme()" aria-label="Theme">${workoraTheme()==="dark"?ICONS.sun:ICONS.moon}</button><button type="button" class="gearbtn" id="gearBtn" aria-label="${t("tabSettings")}">${ICONS.gear}</button>
   ${brandHTML()}
-  <div class="authbadge">${managerExists?t("loginBadge"):t("setupBadge")}</div><p class="sub center">${managerExists?t("loginSub"):t("setupSub")}</p>
+  <div class="authbadge">${managerExists?t("loginBadge"):t("setupBadge")}</div><p class="sub center" id="authSub">${managerExists?t("loginSub"):t("setupSub")}</p>
   <div id="msg" class="msg"></div>
   ${managerExists?"":`<label>${t("yourNameManager")}</label><input id="name" autocomplete="name">`}
   <label>${t("username")}</label><input id="username" autocomplete="username" dir="auto">
@@ -1141,13 +1146,14 @@ function renderAuth(managerExists){
   <div class="langpanel hidden" id="langPanel"><label>${t("langLabel")}</label>${langOptionsHTML()}</div>
  </div>`;
  $("#gearBtn").onclick=()=>$("#langPanel").classList.toggle("hidden");
+ const _un=$("#username");if(_un)_un.addEventListener("input",()=>{const w=$("#brandWordmark");if(w)w.textContent=cachedCompanyName(_un.value)||"WORKORA";});
  bindLangOptions(document);
  $("#togglePass").onclick=()=>{const i=$("#password"),show=i.type==="password";i.type=show?"text":"password";$("#togglePass").innerHTML=show?ICONS.eyeOff:ICONS.eye;$("#togglePass").setAttribute("aria-label",show?t("hidePass"):t("showPass"));i.focus();};
  $("#password").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click();});
  $("#go").onclick=async()=>{
   const u=$("#username").value,p=$("#password").value;
   if(!u.trim()||p.length<6)return showMsg(t("errUserPass"),"err");
-  const go=$("#go"),goLabel=go.textContent;go.disabled=true;go.classList.add("loading");go.innerHTML='<span class="spinner"></span>'+(managerExists?t("signingIn"):t("creatingManager"));
+  const go=$("#go"),goLabel=go.textContent;go.disabled=true;go.classList.add("loading");go.innerHTML='<span class="spinner"></span>'+(managerExists?t("signingIn"):t("creatingManager"));const _w=$("#brandWordmark");if(_w)_w.textContent=cachedCompanyName(u)||"WORKORA";const _sub=$("#authSub");if(_sub)_sub.textContent=t("loading");
   try{
    if(managerExists){await auth.signInWithEmailAndPassword(usernameToEmail(u),p);}
    else{
@@ -1205,7 +1211,7 @@ function companyBranches(){return (cache.branches||[]).filter(b=>!myProfile.comp
 function branchMembers(branchId){return cache.users.filter(u=>branchOfUser(u)===branchId);}
 function branchEmployees(branchId){return branchMembers(branchId).filter(u=>roleOfUser(u)==="employee");}
 function branchManagerUser(branch){
- // workora61: membership is authoritative — a stale branches.managerUid
+ // workora62: membership is authoritative — a stale branches.managerUid
  // pointed the owner branch map at the wrong person, hiding the real
  // manager's pin even though his location was saved.
  const m=(cache.memberships||[]).find(x=>x.branchId===branch.id&&x.role==="branch_manager"&&x.status==="active"&&(!myProfile||!myProfile.companyId||x.companyId===myProfile.companyId));
@@ -1236,11 +1242,11 @@ function scopedEmployees(){
   if(isOwner())return ownerSelectedBranchId?emps.filter(u=>branchOfUser(u)===ownerSelectedBranchId):emps;
   if(myProfile.role==="manager"||myProfile.role==="branch_manager"){
     if(myProfile.branchId)return emps.filter(u=>branchOfUser(u)===myProfile.branchId);
-    return myProfile.companyId?[]:emps; // workora61 fail closed: company manager without branch sees NO employees, never all branches
+    return myProfile.companyId?[]:emps; // workora62 fail closed: company manager without branch sees NO employees, never all branches
   }
   return emps.filter(u=>u.id===me.uid);
 }
-function managerPresent(mgr){if(!mgr)return false;const a=attendanceForToday(mgr);return !!(a&&a.checkIn&&!a.checkOut);} // workora61: same workday as employees
+function managerPresent(mgr){if(!mgr)return false;const a=attendanceForToday(mgr);return !!(a&&a.checkIn&&!a.checkOut);} // workora62: same workday as employees
 function viewOwnerHome(){
   const branches=companyBranches();
   const managers=branches.map(b=>({b,mgr:branchManagerUser(b)})).filter(x=>x.mgr);
@@ -1439,11 +1445,11 @@ function render(){
  scheduleSaveUiState();
 }
 function requesterRole(r){const u=cache.users.find(x=>x.id===r.uid);return u?roleOfUser(u):null;}
-function reqTime(r){const v=r&&(r.createdAt??r.requestedAt);if(typeof v==="number")return v;if(v&&typeof v.toMillis==="function")return v.toMillis();if(v&&typeof v.seconds==="number")return v.seconds*1000;const n=Date.parse(v||"");return Number.isFinite(n)?n:0;} // workora61 legacy timestamps
-function requestInManagerScope(r){if(!myProfile||!myProfile.branchId)return false;if(r.branchId)return r.branchId===myProfile.branchId;const m=(cache.memberships||[]).find(x=>x.uid===r.uid&&x.companyId===myProfile.companyId);if(m)return m.role==="employee"&&m.branchId===myProfile.branchId;const u=cache.users.find(x=>x.id===r.uid);return !!u&&branchOfUser(u)===myProfile.branchId&&roleOfUser(u)==="employee";} // workora61 legacy null-branch: own-branch employee only
+function reqTime(r){const v=r&&(r.createdAt??r.requestedAt);if(typeof v==="number")return v;if(v&&typeof v.toMillis==="function")return v.toMillis();if(v&&typeof v.seconds==="number")return v.seconds*1000;const n=Date.parse(v||"");return Number.isFinite(n)?n:0;} // workora62 legacy timestamps
+function requestInManagerScope(r){if(!myProfile||!myProfile.branchId)return false;if(r.branchId)return r.branchId===myProfile.branchId;const m=(cache.memberships||[]).find(x=>x.uid===r.uid&&x.companyId===myProfile.companyId);if(m)return m.role==="employee"&&m.branchId===myProfile.branchId;const u=cache.users.find(x=>x.id===r.uid);return !!u&&branchOfUser(u)===myProfile.branchId&&roleOfUser(u)==="employee";} // workora62 legacy null-branch: own-branch employee only
 function isManagerRequest(r){const role=requesterRole(r);return role==="branch_manager"||role==="manager";}
 function ownerPendingRequests(){return cache.requests.filter(r=>r.status==="pending"&&isManagerRequest(r));}
-function canDecideRequest(r){if(!me||r.uid===me.uid)return false;if(isOwner())return isManagerRequest(r);if(!isBranchManager()||!myProfile.branchId)return false;const role=requesterRole(r);return requestInManagerScope(r)&&role!=="branch_manager"&&role!=="manager"&&role!=="company_owner"&&role!=="owner";} // workora61 manager: own-branch employees only (legacy null branch resolved by Backend from membership)
+function canDecideRequest(r){if(!me||r.uid===me.uid)return false;if(isOwner())return isManagerRequest(r);if(!isBranchManager()||!myProfile.branchId)return false;const role=requesterRole(r);return requestInManagerScope(r)&&role!=="branch_manager"&&role!=="manager"&&role!=="company_owner"&&role!=="owner";} // workora62 manager: own-branch employees only (legacy null branch resolved by Backend from membership)
 function pendingCount(){return isOwner()?ownerPendingRequests().length:cache.requests.filter(r=>r.status==="pending"&&canDecideRequest(r)).length;}
 function employeeOptions(sel=""){return scopedEmployees().map(u=>`<option value="${u.id}" ${u.id===sel?"selected":""}>${esc(u.name)}</option>`).join("");}
 function userName(uid){const u=cache.users.find(x=>x.id===uid);return u?u.name:"—";}
@@ -1455,7 +1461,7 @@ function attendanceForToday(u,now=new Date()){
  const wd=workDateFor(u,now);
  const rec=cache.attendance.find(a=>a.uid===u.id&&a.date===wd&&(a.checkIn||a.checkOut));
  if(rec)return rec;
- // workora61: after midnight the workday has not rolled over yet (2am).
+ // workora62: after midnight the workday has not rolled over yet (2am).
  // An employee who actually worked yesterday and checked out — even if
  // the schedule/profile does not say "evening" — is checked out, never
  // "not arrived yet". Actual attendance beats the schedule guess.
@@ -1491,7 +1497,7 @@ function todayStatus(u,now=new Date()){
 
 
 
-// ---------- الشات (workora61): المدير عنده شاتين ----------
+// ---------- الشات (workora62): المدير عنده شاتين ----------
 // «شات المديرين» audience=managers: الأونر + مديرين الفروع بس.
 // «شات الموظفين» audience=branch: مدير الفرع + موظفين نفس الفرع بس،
 // والأونر بره الشات ده. الموظف يشوف شات فرعه بس.
@@ -1745,7 +1751,7 @@ function getPosition(){
  });
 }
 async function saveLocation(p){
- // workora61: scope from the authoritative membership, never a stale
+ // workora62: scope from the authoritative membership, never a stale
  // profile copy — a stale branchId made the manager pin land outside the
  // owner's branch query, so "send my location" reached nobody.
  const m=(typeof membershipAny==="function"&&me)?membershipAny(me.uid):null;
@@ -1837,7 +1843,7 @@ async function doCheck(kind){
 
 // ---------- الموظفين ----------
 function employeesList(){return scopedEmployees();}
-// workora61-archive-start
+// workora62-archive-start
 // Mahmoud 2026-12-27 archive navigation: manager = ONE employee list
 // (own branch only), tap an employee to show that employee's archive.
 // Owner = list 1 branches, list 2 employees of the chosen branch only,
@@ -1877,7 +1883,7 @@ function archiveEmployeeRows(employee,branchId){
  (cache.attendance||[]).filter(a=>archiveRecordInBranch(a,branchId,employee)).forEach(a=>rows.push({date:a.date,html:`<div class="item"><b>${ownerT("حضور","Attendance")}</b> ${esc(a.date)}<div class="muted">${fmtTime(a.checkIn)} → ${fmtTime(a.checkOut)}${a.manual?" · "+ownerT("يدوي","Manual"):""}</div></div>`}));
  (cache.requests||[]).filter(r=>archiveRecordInBranch(r,branchId,employee)).forEach(r=>rows.push({date:r.date||r.createdAt||"",html:`<div class="item"><b>${REQ_LABEL[r.type]||esc(r.type||ownerT("طلب","Request"))}</b> ${esc(r.date||"")} <span class="badge b-${esc(r.status||"pending")}">${STATUS_LABEL[r.status]||esc(r.status||"")}</span><div class="muted">${esc(r.reason||"")}${r.decisionComment?" · "+esc(r.decisionComment):""}</div></div>`}));
  (cache.leaves||[]).filter(l=>archiveRecordInBranch(l,branchId,employee)).forEach(l=>rows.push({date:l.date,html:`<div class="item"><b>${ownerT("إجازة","Leave")}</b> ${esc(l.date)}<div class="muted">${esc(l.leaveType||"")} ${esc(l.note||"")}</div></div>`}));
- (cache.adjustments||[]).filter(a=>archiveRecordInBranch(a,branchId,employee)).forEach(a=>rows.push({date:a.date||a.month||"",html:`<div class="item"><b>${a.type==="absence"?ownerT("غياب","Absence"):a.type==="lateDeduction"?ownerT("تعديل خصم تأخير","Late deduction adjustment"):esc(a.kind||a.type||ownerT("تسوية","Adjustment"))}</b> ${esc(a.date||a.month||"")}<div class="muted">${a.type==="absence"?ownerT("خصم ٣ أيام","3-day deduction"):money(Number(a.amount)||0)}${a.reason?" · "+esc(a.reason):""}</div></div>`}));
+ (cache.adjustments||[]).filter(a=>archiveRecordInBranch(a,branchId,employee)).forEach(a=>rows.push({date:a.date||a.month||"",html:`<div class="item"><b>${a.type==="absence"?ownerT("غياب","Absence"):a.type==="lateDeduction"?ownerT("تعديل خصم تأخير","Late deduction adjustment"):a.type==="absenceDeduction"?ownerT("تعديل خصم غياب","Absence deduction adjustment"):esc(a.kind||a.type||ownerT("تسوية","Adjustment"))}</b> ${esc(a.date||a.month||"")}<div class="muted">${a.type==="absence"?ownerT("خصم ٣ أيام","3-day deduction"):money(Number(a.amount)||0)}${a.reason?" · "+esc(a.reason):""}</div></div>`}));
  (cache.salaryHistory||[]).filter(h=>archiveRecordInBranch(h,branchId,employee)).forEach(h=>rows.push({date:h.effectiveFrom,html:`<div class="item"><b>${ownerT("مرتب","Salary")}</b> ${money((Number(h.salaryMinor)||0)/100)}<div class="muted">${esc(h.effectiveFrom||"")} → ${esc(h.effectiveTo||ownerT("حالي","Current"))}</div></div>`}));
  (cache.payrollSnapshots||[]).filter(x=>archiveRecordInBranch(x,branchId,employee)).forEach(x=>rows.push({date:x.month,html:`<div class="item"><b>${ownerT("مرتب مقفول","Closed payroll")}</b> ${esc(x.month)} v${x.version||1}<div class="muted">${money(((x.components&&x.components.netMinor)||0)/100)}</div></div>`}));
  return rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -1914,7 +1920,7 @@ function viewArchive(){
   archiveEmployeeId=b.dataset.archiveEmployee;render();
  });
 }
-// workora61-archive-end
+// workora62-archive-end
 function viewOwnerManagers(){
  const mgrs=companyManagers();const branches=companyBranches();
  const mgrRow=u=>{
@@ -2237,7 +2243,7 @@ function viewSchedule(){
  });
 }
 function viewOwnerScheduleReadOnly(){
- // workora61: owner edits manager schedules on this same screen (tap a
+ // workora62: owner edits manager schedules on this same screen (tap a
  // cell to cycle 2/3/4/OFF, then save). No new screen, no clutter.
  const baseWs=weekStartOf(todayKey());const ws=addDays(baseWs,schedWeekOffset*7);const dates=weekDates(ws);const mgrs=companyManagers();
  const cell=(u,dk)=>{const doc=scheduleDoc(u.id,dk);const k=normalizeManagerShift(doc&&doc.days&&doc.days[dk],u);return `<td class="${dk===todayKey()?"todaycol":""}"><button type="button" class="schedcell sym-${k}" data-owner-sched-uid="${u.id}" data-owner-sched-date="${dk}" data-value="${k}" data-orig="${k}" aria-label="${esc(u.name)} ${dk}">${SHIFT_SYM[k]}</button></td>`;};
@@ -2277,7 +2283,7 @@ function requestItem(r,manager){
 }
 function viewRequests(){
  if(isOwner()&&!ownerPendingMode)return viewOwnerRequestsReference();
- const listAll=[...(cache.requests||[])].filter(r=>r&&isOwner()?(r.status==="pending"&&isManagerRequest(r)):(r&&r.uid!==me.uid&&requestInManagerScope(r)&&!isManagerRequest(r)&&(reqFilter==="all"||r.status===reqFilter))).sort((a,b)=>reqTime(b)-reqTime(a)); // workora61 own-branch employee requests only (incl. legacy null-branch)
+ const listAll=[...(cache.requests||[])].filter(r=>r&&isOwner()?(r.status==="pending"&&isManagerRequest(r)):(r&&r.uid!==me.uid&&requestInManagerScope(r)&&!isManagerRequest(r)&&(reqFilter==="all"||r.status===reqFilter))).sort((a,b)=>reqTime(b)-reqTime(a)); // workora62 own-branch employee requests only (incl. legacy null-branch)
  const list=listAll.slice(0,50);
  const filterHTML=isOwner()?"":'<select id="reqFilter" aria-label="فلترة الطلبات"><option value="all" '+(reqFilter==="all"?"selected":"")+'>كل الطلبات</option><option value="pending" '+(reqFilter==="pending"?"selected":"")+'>قيد الانتظار</option><option value="approved" '+(reqFilter==="approved"?"selected":"")+'>مقبولة</option><option value="rejected" '+(reqFilter==="rejected"?"selected":"")+'>مرفوضة</option></select>';
  $("#view").innerHTML=`<div class="card"><h2>${isOwner()?ownerT("طلبات المديرين المستنية","Managers pending requests"):t("permissionRequests")}</h2>${filterHTML}
@@ -2399,7 +2405,7 @@ function viewMyData(){
  const myAdj=cache.adjustments.filter(a=>a.uid===me.uid&&adjustmentInCycle(a,month)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  const myReq=cache.requests.filter(r=>r.uid===me.uid).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  const leaveLabel=x=>({annual:t("leaveAnnual"),casual:t("leaveCasual"),sick:t("leaveSick"),unpaid:t("leaveUnpaid"),weekly:t("leaveWeekly")}[x]||x);
- const adjLabel=x=>({advance:t("adjAdvance"),bonus:t("adjBonus"),penalty:t("adjPenalty"),absence:t("adjAbsence"),lateDeduction:ownerT("تعديل خصم تأخير","Late deduction adjustment")}[x]||x);
+ const adjLabel=x=>({advance:t("adjAdvance"),bonus:t("adjBonus"),penalty:t("adjPenalty"),absence:t("adjAbsence"),lateDeduction:ownerT("تعديل خصم تأخير","Late deduction adjustment"),absenceDeduction:ownerT("تعديل خصم غياب","Absence deduction adjustment")}[x]||x);
  $("#view").innerHTML=`
   <div class="card"><h2>${icon("user")} ${t("tabMyData")}</h2>
    <div class="row"><div><label>${t("monthlySalary")}</label><input id="mySalary" type="number" inputmode="numeric" min="0" value="${Number(myProfile.salary)||0}" readonly disabled><p class="muted">${ownerT("مرتبك بيغيره الأونر بس","Only the owner changes your salary")}</p></div>
@@ -2442,7 +2448,7 @@ function viewEmpSettings(){
 
 // ---------- الإجازات ----------
 function viewLeaves(){
- // workora61: annual leave balance + entitlement config. Owner sets the
+ // workora62: annual leave balance + entitlement config. Owner sets the
  // company default and any manager/employee override; branch manager sets
  // own-branch employees only (never own). Backend enforces + audits.
  const people=isOwner()?[...cache.users.filter(u=>roleOfUser(u)==="employee"),...companyManagers()]:scopedEmployees();
@@ -2503,7 +2509,7 @@ function viewLeaves(){
 }
 
 
-// ---------- منظومة المرتبات المتكاملة (workora61) ----------
+// ---------- منظومة المرتبات المتكاملة (workora62) ----------
 // Salary history + monthly close snapshot/allocations/hash + corrections.
 // STAGING TRIAL: owner writes via Firestore transaction + audit in same
 // transaction, guarded by rules. Production target: Backend-only writes
@@ -2513,7 +2519,7 @@ function viewLeaves(){
 const PAYROLL_ADDITIONS=["baseMinor","overtimeMinor","bonusesMinor","officialMinor","otherAddMinor"];
 function payrollCompanyId(){return myProfile.companyId||"legacy";}
 function payrollKey(uid,month){return payrollCompanyId()+"_"+uid+"_"+month;}
-function payrollControl(uid,month){const c=(cache.payrollMonthControls||[]).find(c=>c.id===payrollKey(uid,month));if(c)return c;const snap=[...(cache.payrollSnapshots||[])].filter(x=>x.uid===uid&&x.month===month&&x.status==="closed").sort((a,b)=>(b.version||0)-(a.version||0))[0];return snap?{id:payrollKey(uid,month),companyId:snap.companyId,branchId:snap.branchId,uid,month,status:"closed",currentClosedSnapshotId:snap.id,latestVersion:snap.version,snapshotHash:snap.snapshotHash,correctionIds:[]}:null;} // workora61 legacy control without scope: snapshot proves closed after reload
+function payrollControl(uid,month){const c=(cache.payrollMonthControls||[]).find(c=>c.id===payrollKey(uid,month));if(c)return c;const snap=[...(cache.payrollSnapshots||[])].filter(x=>x.uid===uid&&x.month===month&&x.status==="closed").sort((a,b)=>(b.version||0)-(a.version||0))[0];return snap?{id:payrollKey(uid,month),companyId:snap.companyId,branchId:snap.branchId,uid,month,status:"closed",currentClosedSnapshotId:snap.id,latestVersion:snap.version,snapshotHash:snap.snapshotHash,correctionIds:[]}:null;} // workora62 legacy control without scope: snapshot proves closed after reload
 function payrollSnapshot(uid,month){const c=payrollControl(uid,month);if(!c||!c.currentClosedSnapshotId)return null;return (cache.payrollSnapshots||[]).find(x=>x.id===c.currentClosedSnapshotId)||null;}
 function payrollComponentsMinor(u,month){const s=monthSummary(u,month);const M=v=>Math.round((Number(v)||0)*100);
  const c={baseMinor:M(s.base??s.salary),absenceMinor:M(s.absenceDed),unpaidLeaveMinor:M(s.unpaidDed),lateMinor:M(s.lateDed),earlyMinor:M(s.earlyDed),overtimeMinor:M(s.otPay),bonusesMinor:M(s.bonuses),penaltiesMinor:M(s.penalties),advancesMinor:M(s.advances),officialMinor:M(s.officialPay),otherAddMinor:0,otherDeductMinor:0};
@@ -2525,7 +2531,7 @@ function canonicalJSON(v){if(Array.isArray(v))return "["+v.map(canonicalJSON).jo
 async function sha256Hex(text){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
 async function payrollAllocationsFor(snapshot){const out=[];for(const[k,v]of Object.entries(snapshot.components)){if(["additionsMinor","deductionsMinor","netMinor"].includes(k))continue;out.push({id:await sha256Hex(canonicalJSON({snapshotId:snapshot.id,componentType:k,branchId:snapshot.branchId})),snapshotId:snapshot.id,companyId:snapshot.companyId,branchId:snapshot.branchId,uid:snapshot.uid,month:snapshot.month,componentType:k,amountMinor:v,direction:PAYROLL_ADDITIONS.includes(k)?"addition":"deduction",createdBy:me.uid});}return out;}
 async function closePayrollMonth(u,month){
- if(window.WORKORA_USE_BACKEND&&myProfile.companyId){const s=monthSummary(u,month);const M=v=>Math.round((Number(v)||0)*100);const divisor=Number(settings?.divisor)||30,shiftHours=isManagerProfile(u)?9:10;const minRate=salaryBasisFor(u,month)/divisor/shiftHours/60;const otherDeductMinor=Math.max(0,M((s.earlyNoPermDed||0)-(s.earlyNoPermMin||0)*minRate));return callBackend("workoraPayrollClose",{companyId:myProfile.companyId,uid:u.id,month,idempotencyKey:payrollKey(u.id,month),inputs:{absenceDays:s.absenceDeductionDays??s.absent,unpaidLeaveDays:s.unpaidDays||0,lateMinutes:s.lateMin,lateDeductionMinor:M(s.lateDed),earlyMinutes:s.earlyMin,overtimePayableMinutes:s.isManager?0:s.otMin,overtimeMultiplier:Number(settings?.overtime)||1.5,bonusesMinor:M(s.bonuses),penaltiesMinor:M(s.penalties),advancesMinor:M(s.advances),officialMinor:M(s.officialPay),officialDays:s.officialDays,otherDeductMinor}});}
+ if(window.WORKORA_USE_BACKEND&&myProfile.companyId){const s=monthSummary(u,month);const M=v=>Math.round((Number(v)||0)*100);const divisor=Number(settings?.divisor)||30,shiftHours=isManagerProfile(u)?9:10;const minRate=salaryBasisFor(u,month)/divisor/shiftHours/60;const otherDeductMinor=Math.max(0,M((s.earlyNoPermDed||0)-(s.earlyNoPermMin||0)*minRate));return callBackend("workoraPayrollClose",{companyId:myProfile.companyId,uid:u.id,month,idempotencyKey:payrollKey(u.id,month),inputs:{absenceDays:s.absenceDeductionDays??s.absent,unpaidLeaveDays:s.unpaidDays||0,lateMinutes:s.lateMin,lateDeductionMinor:M(s.lateDed),absenceDeductionMinor:M(s.absenceDed),earlyMinutes:s.earlyMin,overtimePayableMinutes:s.isManager?0:s.otMin,overtimeMultiplier:Number(settings?.overtime)||1.5,bonusesMinor:M(s.bonuses),penaltiesMinor:M(s.penalties),advancesMinor:M(s.advances),officialMinor:M(s.officialPay),officialDays:s.officialDays,otherDeductMinor}});}
  const key=payrollKey(u.id,month);const existing=payrollControl(u.id,month);
  if(existing&&existing.status==="closed")throw new Error(ownerT("الشهر ده مقفول أصلًا، التعديل بتصحيح مسجل بس","Month already closed; correction only"));
  const version=((existing&&existing.latestVersion)||0)+1;
@@ -2641,7 +2647,7 @@ function viewPayroll(){
  ${payrollSystemCard(emps,month)}
  <div class="card"><h2>${t("adjTitle")}</h2>
   <label>${t("employee")}</label><select id="aEmp">${employeeOptions()}${isOwner()?companyManagers().map(u=>`<option value="${u.id}">${esc(u.name)} (${ownerT("مدير","Manager")})</option>`).join(""):""}</select>
-  <div class="row"><div><label>${t("type")}</label><select id="aType"><option value="advance">${t("adjAdvance")}</option><option value="bonus">${t("adjBonus")}</option><option value="penalty">${t("adjPenalty")}</option><option value="absence">${t("adjAbsence")}</option><option value="lateDeduction">${ownerT("تعديل خصم تأخير (+/-)","Late deduction adjustment (+/-)")}</option></select></div>
+  <div class="row"><div><label>${t("type")}</label><select id="aType"><option value="advance">${t("adjAdvance")}</option><option value="bonus">${t("adjBonus")}</option><option value="penalty">${t("adjPenalty")}</option><option value="absence">${t("adjAbsence")}</option><option value="lateDeduction">${ownerT("تعديل خصم تأخير (+/-)","Late deduction adjustment (+/-)")}</option><option value="absenceDeduction">${ownerT("تعديل خصم غياب (+/-)","Absence deduction adjustment (+/-)")}</option></select></div>
   <div><label>${t("amount")}</label><input id="aAmount" type="number" inputmode="numeric"></div></div>
   <div class="row"><div><label>${t("date")}</label><input id="aDate" type="date" value="${todayKey()}"></div></div>
   <p class="muted" id="absenceNote" hidden>${ownerT("الغياب بيخصم ٣ أيام تلقائيًا، من غير ما تكتب مبلغ.","Absence automatically deducts 3 days; no amount needed.")}</p>
@@ -2649,7 +2655,7 @@ function viewPayroll(){
   <button id="addAdj">${t("add")}</button>
   <h3>${t("thisMonthItems")}</h3>
   ${cache.adjustments.filter(a=>adjustmentInCycle(a,month)).map(a=>`
-   <div class="item"><b>${esc(userName(a.uid))}</b> · ${{advance:t("adjAdvance"),bonus:t("adjBonus"),penalty:t("adjPenalty"),absence:t("adjAbsence"),lateDeduction:ownerT("تعديل خصم تأخير","Late deduction adjustment")}[a.type]} · ${a.type==="absence"?ownerT("خصم ٣ أيام","3-day deduction"):money(a.amount)}
+   <div class="item"><b>${esc(userName(a.uid))}</b> · ${{advance:t("adjAdvance"),bonus:t("adjBonus"),penalty:t("adjPenalty"),absence:t("adjAbsence"),lateDeduction:ownerT("تعديل خصم تأخير","Late deduction adjustment"),absenceDeduction:ownerT("تعديل خصم غياب","Absence deduction adjustment")}[a.type]} · ${a.type==="absence"?ownerT("خصم ٣ أيام","3-day deduction"):money(a.amount)}
    <div class="muted">${esc(a.reason||"")} · ${a.date}</div>
    <button class="small danger" data-del-adj="${a.id}">${t("delete")}</button></div>`).join("")||`<p class="muted">${t("noThisMonth")}</p>`}
  </div>`;
@@ -2665,7 +2671,7 @@ function viewPayroll(){
   if(!$("#aEmp").value||(!isAbsence&&!amount))return showMsg(t("errChooseAmount"),"err");
   if($("#aType").value==="advance"){
    const emp=cache.users.find(u=>u.id===$("#aEmp").value);
-   if(emp){const sm=monthSummary(emp,payrollCycleKey(todayKey())); // workora61 remaining for cycle of advance date, not viewed month
+   if(emp){const sm=monthSummary(emp,payrollCycleKey(todayKey())); // workora62 remaining for cycle of advance date, not viewed month
     if(amount>(sm.advanceRemaining||0))return showMsg(ownerT("السلفة دي عدت حد السلف 25% من المرتب، مش هتتضاف","Advance exceeds the 25% salary limit"),"err");
    }
   }
@@ -2723,7 +2729,7 @@ function viewMap(){
    drawMap([]);
    return;
  }else{
-   // workora61: manager sees his own pin on his map too (scopedEmployees
+   // workora62: manager sees his own pin on his map too (scopedEmployees
    // is employees only, so the manager never saw himself). Employee has
    // no map tab at all.
    emps=[{...myProfile,id:me.uid},...scopedEmployees().filter(u=>u.id!==me.uid&&!isSuspended(u))];
@@ -2885,7 +2891,7 @@ function drawMap(emps,mapBranch){
 }
 
 // ---------- الإعدادات ----------
-// workora61-maps-parser-start
+// workora62-maps-parser-start
 function validCoords(lat,lng){return Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;}
 function decodePlusCode(code){
  const alphabet="23456789CFGHJMPQRVWX";let clean=String(code||"").toUpperCase().replace(/\+/g,"").replace(/0+$/,"");
@@ -2932,11 +2938,11 @@ function parseMapsLink(text){
  return null;
 }
 function isShortMapsLink(text){return /^https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl|g\.co)\//i.test(String(text||"").trim());}
-// workora61-maps-parser-end
+// workora62-maps-parser-end
 function viewSettings(){
  const s=settings||{};
  const owner=isOwner();
- $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora61</p></div>`+`
+ $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora62</p></div>`+`
  <div class="card">
   <h3>${t("salaryRules")}</h3>
   ${owner?"":`<p class="muted">${ownerT("إعدادات المرتب وموقع الفرع بيغيرهم الأونر بس. موقع حضورك هو موقع فرعك.","Salary settings and branch location are owner-only. Your check-in location is your branch location.")}</p>`}
@@ -2988,14 +2994,14 @@ function stopTracking(){if(trackTimer)clearInterval(trackTimer);trackTimer=null;
 function listen(){
  if(overtimeTimer)clearInterval(overtimeTimer);
  overtimeTimer=setInterval(ensureOvertimeRequests,30000);
- unsubs.forEach(u=>u());unsubs=[];empAttUnsub=null;empAttCutoff=null;firstReqLoad=true;seenReq=new Set();firstChatLoad={managers:true,branch:true};seenChat=new Set();cache={users:myProfile?[myProfile]:[],attendance:[],requests:[],leaves:[],adjustments:[],locations:[],schedules:[],chatManagers:[],chatBranch:[],avatars:[],companies:[],branches:[],memberships:cache.memberships||[],officialOccasions:[],salaryHistory:[],payrollSnapshots:[],payrollMonthControls:[],payrollAllocations:[],payrollCorrections:[]};window.__loadErrShown={};localRequestOverlay.clear();overtimeAttempted.clear(); // workora61 account switch: never keep previous all-branch cache or local requests
+ unsubs.forEach(u=>u());unsubs=[];empAttUnsub=null;empAttCutoff=null;firstReqLoad=true;seenReq=new Set();firstChatLoad={managers:true,branch:true};seenChat=new Set();cache={users:myProfile?[myProfile]:[],attendance:[],requests:[],leaves:[],adjustments:[],locations:[],schedules:[],chatManagers:[],chatBranch:[],avatars:[],companies:[],branches:[],memberships:cache.memberships||[],officialOccasions:[],salaryHistory:[],payrollSnapshots:[],payrollMonthControls:[],payrollAllocations:[],payrollCorrections:[]};window.__loadErrShown={};localRequestOverlay.clear();overtimeAttempted.clear(); // workora62 account switch: never keep previous all-branch cache or local requests
  const mergeBuckets={};
  const sub=(name,query,bucket)=>{
   unsubs.push(query.onSnapshot(snap=>{
-   if(window.__loadErrShown&&window.__loadErrShown[name]){delete window.__loadErrShown[name];if(lastMsg&&lastMsg.text.includes("("+name+")"))lastMsg=null;} // workora61 locations/chat banner clears on successful load
+   if(window.__loadErrShown&&window.__loadErrShown[name]){delete window.__loadErrShown[name];if(lastMsg&&lastMsg.text.includes("("+name+")"))lastMsg=null;} // workora62 locations/chat banner clears on successful load
    const docs=snap.docs.map(d=>({id:d.id,...d.data()}));
-   if(bucket){(mergeBuckets[name]||={})[bucket]=docs;(mergeBuckets[name].__loaded||={})[bucket]=1;const byId=new Map();Object.entries(mergeBuckets[name]).filter(([k])=>k!=="__loaded").flatMap(([,v])=>v).forEach(d=>byId.set(d.id,d));cache[name]=[...byId.values()];}else cache[name]=docs; // workora61 merged legacy requests
-   if(name==="requests")cache.requests=mergeRequestOverlay(cache.requests); // workora61: accepted local request survives snapshots until the server copy arrives
+   if(bucket){(mergeBuckets[name]||={})[bucket]=docs;(mergeBuckets[name].__loaded||={})[bucket]=1;const byId=new Map();Object.entries(mergeBuckets[name]).filter(([k])=>k!=="__loaded").flatMap(([,v])=>v).forEach(d=>byId.set(d.id,d));cache[name]=[...byId.values()];}else cache[name]=docs; // workora62 merged legacy requests
+   if(name==="requests")cache.requests=mergeRequestOverlay(cache.requests); // workora62: accepted local request survives snapshots until the server copy arrives
    // موظف قديم من غير تاريخ إضافة: نثبّت بداية تتبعه من النهاردة مرة واحدة
    if(name==="users"&&myProfile&&myProfile.role==="manager"){
     cache.users.forEach(u=>{
@@ -3014,7 +3020,7 @@ function listen(){
   },err=>{console.error(name,err);const partial=bucket&&mergeBuckets[name]&&mergeBuckets[name].__loaded&&Object.keys(mergeBuckets[name].__loaded).length;if(partial)return;if(!window.__loadErrShown)window.__loadErrShown={};if(!window.__loadErrShown[name]){window.__loadErrShown[name]=1;showMsg(ownerT("فيه بيانات ماتحملتش ("+name+")، باقي الصفحة شغال. حدّث الصفحة وحاول تاني","Some data failed to load ("+name+"); the rest of the page works. Refresh and try again"),"err");}if(myProfile)scheduleRender();}));
  };
  unsubs.push(db.collection("settings").doc("app").onSnapshot(d=>{settings=d.exists?d.data():settings;if(myProfile)scheduleRender();},err=>console.error("settings",err)));
- // workora61: manager subscribes to BOTH chats; owner managers only;
+ // workora62: manager subscribes to BOTH chats; owner managers only;
  // employee own-branch only. Queries are audience+branch scoped so Rules
  // can prove isolation (owner never queries branch chat).
  if(myProfile.companyId&&(isOwner()||isBranchManager()))
@@ -3024,10 +3030,10 @@ function listen(){
  if(myProfile.companyId)sub("avatars",db.collection("avatars").where("companyId","==",myProfile.companyId));else sub("avatars",db.collection("avatars").where("uid","==",me.uid));
  sub("officialOccasions",db.collection("officialOccasions").where("companyId","==",myProfile.companyId||"legacy"));
  if(myProfile.companyId){const pcid=myProfile.companyId;
-  // workora61: manager subscriptions are branch-scoped (company-wide
+  // workora62: manager subscriptions are branch-scoped (company-wide
   // queries are denied by Rules in multi-branch companies and failed
   // silently). Owner keeps company-wide; employee own records.
-  // workora61: employee payroll/salary records are OWN only (uid query).
+  // workora62: employee payroll/salary records are OWN only (uid query).
   // The old company+branch query asked for every branch employee's payroll
   // and Rules denied the whole list -> "payrollAllocations did not load".
   const scopedQ=coll=>isOwner()?db.collection(coll).where("companyId","==",pcid)
@@ -3067,7 +3073,7 @@ function listen(){
     sub("users",db.collection("users").where("companyId","==",cid).where("branchId","==",bid));
     sub("attendance",db.collection("attendance").where("companyId","==",cid).where("branchId","==",bid));
     sub("requests",db.collection("requests").where("companyId","==",cid).where("branchId","==",bid),"branch");
-    sub("requests",db.collection("requests").where("companyId","==",cid).where("branchId","==",null),"legacy"); // workora61 legacy null-branch requests; UI scope-filters to own-branch employees, Backend decide re-checks membership
+    sub("requests",db.collection("requests").where("companyId","==",cid).where("branchId","==",null),"legacy"); // workora62 legacy null-branch requests; UI scope-filters to own-branch employees, Backend decide re-checks membership
     sub("leaves",db.collection("leaves").where("companyId","==",cid).where("branchId","==",bid));
     sub("adjustments",db.collection("adjustments").where("companyId","==",cid).where("branchId","==",bid),"branch");
     sub("adjustments",db.collection("adjustments").where("uid","==",me.uid),"own");
@@ -3097,7 +3103,7 @@ function listen(){
    },err=>{console.error("attendance",err);if(!window.__attErrShown){window.__attErrShown=1;showMsg(ownerT("بيانات الحضور ماتحملتش، حدّث الصفحة","Attendance failed to load; refresh"),"err");}});
   };
   unsubs.push(()=>{if(empAttUnsub)empAttUnsub();empAttUnsub=null;empAttCutoff=null;});
-  // workora61: do NOT subscribe with a guessed cutoff first. The guessed
+  // workora62: do NOT subscribe with a guessed cutoff first. The guessed
   // bound could include pre-cutoff docs, Rules denied the whole query and
   // the first-load attendance banner stuck even after the correct cutoff
   // arrived. Company doc snapshot sets the real cutoff, then subscribe.
@@ -3105,7 +3111,7 @@ function listen(){
   if(myProfile.companyId){
    unsubs.push(db.collection("companies").doc(myProfile.companyId).onSnapshot(d=>{
     const c=d.exists?{id:d.id,...d.data()}:null;
-    cache.companies=c?[c]:[];
+    cache.companies=c?[c]:[];if(c)rememberCompanyName(myProfile.username,c.name);
     const cutoff=c?(c.allowEmployeeHistoryRetention?"0000-01-01":(c.employeeHistoryVisibleFrom||retentionVisibleFrom(false))):retentionVisibleFrom(false);
     subscribeEmployeeAttendance(cutoff);
     if(myProfile)scheduleRender();
@@ -3156,7 +3162,7 @@ async function boot(){
    renderAuth(exists);
    return;
   }
-  // workora61 intermittent login: a transient profile read failure (or a
+  // workora62 intermittent login: a transient profile read failure (or a
   // stale cached "not exists") right after sign-in used to bounce the user
   // back to the login screen / sign them out. Retry with backoff, prefer
   // server, and ignore stale boot runs when auth state changed meanwhile.
@@ -3184,6 +3190,7 @@ async function boot(){
    else if(myProfile.role==="branch_manager")myProfile.role="manager";
   }catch(e){/* legacy profile without memberships */}
 
+  if(myProfile.companyId){try{const cd=await db.collection("companies").doc(myProfile.companyId).get();if(cd.exists){const co={id:cd.id,...cd.data()};cache.companies=[co];rememberCompanyName(myProfile.username,co.name);const w=document.querySelector("#brandWordmark");if(w)w.textContent=co.name||"WORKORA";}}catch(e){}}
   // Phase2 rules may deny legacy settings/app: never let boot die on splash.
   try{const s=await db.collection("settings").doc("app").get();
   settings=s.exists?s.data():null;}catch(e){console.error("boot settings",e);settings=null;}
