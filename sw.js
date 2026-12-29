@@ -1,7 +1,8 @@
 // Service worker: تنبيهات + تخزين هيكل التطبيق عشان يفتح من غير نت.
+// workora66: logo inlined in code (mirror logo.svg was 404); shell assets below must ship in every deploy package.
 // workora64: cache bust — old shell (fixed-header CSS) must never be served again.
-const CACHE="attendance-shell-workora64";
-const SHELL=["./","index.html","app.js?v=workora64","config.js?v=workora64","manifest.webmanifest","workora-icon-192.png","workora-icon-512.png","favicon-32.png"];
+const CACHE="attendance-shell-workora66";
+const SHELL=["./","index.html","app.js?v=workora66","config.js?v=workora66","manifest.webmanifest","logo.svg","workora-icon-192.png","workora-icon-512.png","workora-apple-touch-icon.png","favicon-32.png","favicon.ico"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()));
 });

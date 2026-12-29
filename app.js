@@ -46,7 +46,8 @@ const TAB_ICONS={archive:"inbox",branches:"building",home:"home",employees:"user
 function escHtmlEarly(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function cachedCompanyName(username){try{return localStorage.getItem("workora-company-name:"+String(username||"").trim().toLowerCase())||"";}catch(e){return "";}}
 function rememberCompanyName(username,name){try{if(username&&name)localStorage.setItem("workora-company-name:"+String(username).trim().toLowerCase(),String(name).slice(0,80));}catch(e){}}
-function brandHTML(companyName){const name=String(companyName||"").trim()||"WORKORA";return `<div class="brandmark" dir="ltr"><img class="applogo" src="logo.svg" alt="WORKORA"><div class="wordmark" id="brandWordmark" dir="auto">${escHtmlEarly(name)}</div><div class="tagline">People. Operations. One Platform.</div></div>`;} // workora62 company name on login loading, same style, WORKORA fallback
+const WORKORA_LOGO="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23101C33%22%2F%3E%3Cpolyline%20points%3D%2292%2C143%20164%2C369%20256%2C205%20348%2C369%20420%2C143%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2244%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22164%2C369%20256%2C205%20348%2C369%22%20fill%3D%22none%22%20stroke%3D%22%232563EB%22%20stroke-width%3D%2244%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"; // workora66 inline logo: mirror deploys copy code only, logo.svg 404 there
+function brandHTML(companyName){const name=String(companyName||"").trim()||"WORKORA";return `<div class="brandmark" dir="ltr"><img class="applogo" src="${WORKORA_LOGO}" alt="WORKORA"><div class="wordmark" id="brandWordmark" dir="auto">${escHtmlEarly(name)}</div><div class="tagline">People. Operations. One Platform.</div></div>`;} // workora62 company name on login loading, same style, WORKORA fallback
 
 const STR={
 eg:{appTitle:"WORKORA",loading:"بيحمّل التطبيق…",currency:"ج",minutes:"دقيقة",hours:"ساعة",durHour1:"ساعة",durHour2:"ساعتين",durHours:"ساعات",durMin1:"دقيقة",durMin2:"دقيقتين",durMins:"دقايق",durAnd:"و",seconds:"ثانية",meter:"متر",
@@ -93,7 +94,7 @@ salaryRules:"قواعد المرتب والخصم",graceLabel:"دقايق الس
 extractFail:"معرفتش أطلع إحداثيات من اللينك ده. افتح اللينك وانسخ اللينك الطويل، أو الصق الإحداثيات نفسها",extractDone:"اتستخرج الموقع، دوس احفظ الإعدادات",
 myLocationTaken:"اتاخد موقعك الحالي، دوس احفظ الإعدادات",setLocationFirst:"حط موقع الشغل الأول بلينك جوجل مابس أو موقعك الحالي",settingsSaved:"اتحفظت الإعدادات",
 trackLeave:"إجازة أو يوم أوف — التتبع واقف",trackCheckedIn:"مسجل حضور — التتبع شغال",trackCheckedOut:"انصرفت — التتبع واقف",trackInShift:"في وقت الشيفت — التتبع شغال",trackOutside:"بره أوقات العمل — التتبع واقف",
-newRequestNotif:"طلب إذن جديد",newRequestBody:"{name} طلب {type} يوم {date}",yourRequestStatus:"طلبك {status}",openAppDetails:"افتح التطبيق شوف التفاصيل",permissionWord:"إذن",reqCheckoutAwayLabel:"إذن انصراف من بره الشغل",checkoutAwayReason:"طلب انصراف من على بعد {d} متر من الشغل (النطاق {r} متر)",checkoutAwaySent:"انت بره نطاق الشغل، فاتبعت إذن انصراف للمدير. الانصراف هيتسجل بوقت الطلب لو وافق.",checkoutAwayPending:"إذن الانصراف مستني قرار المدير، ولو وافق الانصراف هيتسجل بوقت الطلب {time}",checkoutAwayAlreadyPending:"إذن الانصراف اتبعت خلاص ومستني قرار المدير",checkoutAwayDetails:"طلب الانصراف الساعة {time} من على بعد {d} متر من الشغل، ولو اتقبل الانصراف هيتسجل بوقت الطلب",checkoutRuleNote:"الانصراف من جوه نطاق الشغل بس. لو الموظف بره النطاق وداس انصراف، بيتبعت إذن انصراف للمدير، ولو وافق الانصراف بيتسجل بوقت الطلب. الإضافي للشيفت الصباحي بس (المسائي مفيهوش أوفر تايم): بعد معاد نهاية الشيفت الأساسي بيتحسب ساعات كاملة بس، أقل من ساعة بعد الشيفت مفيش إضافي، وساعة = ساعة إضافي.",tabChat:"الشات",chatTitle:" شات الفريق",chatPlaceholder:"اكتب رسالة للفريق…",chatSend:"ابعت",chatEmpty:"لسه مفيش رسايل. ابعت أول رسالة للفريق ",chatTooLong:"الرسالة طويلة، آخرها 500 حرف",chatDelete:"امسح الرسالة",youWord:"انت",reqEarlyCheckoutLabel:"إذن انصراف بدري",earlyCheckoutReason:"طلب انصراف بدري {dur} قبل معاد الشيفت",earlyCheckoutSent:"ده انصراف بدري {dur}، فاتبعت إذن للمدير. الانصراف هيتسجل بوقت الطلب لو وافق.",earlyCheckoutPending:"إذن الانصراف البدري مستني قرار المدير، ولو وافق الانصراف هيتسجل بوقت الطلب {time}",earlyCheckoutAlreadyPending:"إذن الانصراف اتبعت خلاص ومستني قرار المدير",earlyCheckoutDetails:"طلب الانصراف الساعة {time}، بدري {dur} عن معاد الشيفت ({end})",approveWithPerm:" بإذن (خصم ساعة بساعة)",approveWithoutPerm:" من غير إذن (اكتب الخصم)",earlyDedAmount:"مبلغ الخصم بالجنيه",enterDedAmount:"اكتب مبلغ الخصم الأول",earlyPermDed:"خصم انصراف بدري بإذن",earlyNoPermDed:"خصم انصراف بدري من غير إذن",earlyDecisionPerm:"اتحسب بإذن: خصم ساعة بساعة",earlyDecisionNoPerm:"اتحسب من غير إذن: خصم {amt}",reqOvertimeLabel:"طلب أوفر تايم",overtimeReason:"لسه حاضر بعد معاد الشيفت ({end})، والأوفر تايم مستني موافقة المدير",overtimePending:" الأوفر تايم مستني موافقة المدير، ومش هيتحسب غير لو وافق",overtimeApproved:" الأوفر تايم اتوافق عليه وهيتحسب ساعة بساعة ونص",overtimeRejected:" الأوفر تايم اترفض، والانصراف اتسجل في معاد الشيفت",overtimeDetails:"لسه حاضر بعد معاد الشيفت ({shift} بيخلص {end}). الموافقة: الإضافي يتحسب. الرفض: الانصراف يتسجل {end} ومفيش إضافي.",overtimeSent:"اتبعت طلب أوفر تايم للمدير، والإضافي مش هيتحسب غير بموافقته",chatNote:"جروب واحد للمدير وكل الموظفين. الرسايل بتوصل لحظياً، والتنبيه بيشتغل طول ما التطبيق مفتوح."},
+newRequestNotif:"طلب إذن جديد",newRequestBody:"{name} طلب {type} يوم {date}",yourRequestStatus:"طلبك {status}",openAppDetails:"افتح التطبيق شوف التفاصيل",permissionWord:"إذن",reqCheckoutAwayLabel:"إذن انصراف من بره الشغل",checkoutAwayReason:"طلب انصراف من على بعد {d} متر من الشغل (النطاق {r} متر)",checkoutAwaySent:"انت بره نطاق الشغل، فاتبعت إذن انصراف للمدير. الانصراف هيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم لو وافق.",checkoutAwayPending:"إذن الانصراف مستني قرار المدير، ولو وافق الانصراف هيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم",checkoutAwayAlreadyPending:"إذن الانصراف اتبعت خلاص ومستني قرار المدير",checkoutAwayDetails:"طلب الانصراف الساعة {time} من على بعد {d} متر من الشغل، ولو اتقبل الانصراف هيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم",checkoutRuleNote:"الانصراف من جوه نطاق الشغل بس. لو الموظف بره النطاق وداس انصراف، بيتبعت إذن انصراف للمدير، ولو وافق الانصراف بيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم. الإضافي للشيفت الصباحي بس (المسائي مفيهوش أوفر تايم): بعد معاد نهاية الشيفت الأساسي بيتحسب ساعات كاملة بس، أقل من ساعة بعد الشيفت مفيش إضافي، وساعة = ساعة إضافي.",tabChat:"الشات",chatTitle:" شات الفريق",chatPlaceholder:"اكتب رسالة للفريق…",chatSend:"ابعت",chatEmpty:"لسه مفيش رسايل. ابعت أول رسالة للفريق ",chatTooLong:"الرسالة طويلة، آخرها 500 حرف",chatDelete:"امسح الرسالة",youWord:"انت",reqEarlyCheckoutLabel:"إذن انصراف بدري",earlyCheckoutReason:"طلب انصراف بدري {dur} قبل معاد الشيفت",earlyCheckoutSent:"ده انصراف بدري {dur}، فاتبعت إذن للمدير. الانصراف هيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم لو وافق.",earlyCheckoutPending:"إذن الانصراف البدري مستني قرار المدير، ولو وافق الانصراف هيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم",earlyCheckoutAlreadyPending:"إذن الانصراف اتبعت خلاص ومستني قرار المدير",earlyCheckoutDetails:"طلب الانصراف الساعة {time}، بدري {dur} عن معاد الشيفت ({end})",approveWithPerm:" بإذن (خصم ساعة بساعة)",approveWithoutPerm:" من غير إذن (اكتب الخصم)",earlyDedAmount:"مبلغ الخصم بالجنيه",enterDedAmount:"اكتب مبلغ الخصم الأول",earlyPermDed:"خصم انصراف بدري بإذن",earlyNoPermDed:"خصم انصراف بدري من غير إذن",earlyDecisionPerm:"اتحسب بإذن: خصم ساعة بساعة",earlyDecisionNoPerm:"اتحسب من غير إذن: خصم {amt}",reqOvertimeLabel:"طلب أوفر تايم",overtimeReason:"لسه حاضر بعد معاد الشيفت ({end})، والأوفر تايم مستني موافقة المدير",overtimePending:" الأوفر تايم مستني موافقة المدير، ومش هيتحسب غير لو وافق",overtimeApproved:" الأوفر تايم اتوافق عليه وهيتحسب ساعة بساعة ونص",overtimeRejected:" الأوفر تايم اترفض، والانصراف اتسجل في معاد الشيفت",overtimeDetails:"لسه حاضر بعد معاد الشيفت ({shift} بيخلص {end}). الموافقة: الإضافي يتحسب. الرفض: الانصراف يتسجل {end} ومفيش إضافي.",overtimeSent:"اتبعت طلب أوفر تايم للمدير، والإضافي مش هيتحسب غير بموافقته",chatNote:"جروب واحد للمدير وكل الموظفين. الرسايل بتوصل لحظياً، والتنبيه بيشتغل طول ما التطبيق مفتوح."},
 msa:{appTitle:"WORKORA",loading:"جارٍ تحميل التطبيق…",currency:"جنيه",minutes:"دقيقة",hours:"ساعة",durHour1:"ساعة",durHour2:"ساعتان",durHours:"ساعات",durMin1:"دقيقة",durMin2:"دقيقتان",durMins:"دقائق",durAnd:"و",seconds:"ثانية",meter:"متر",
 shiftMorning:"صباحية 11 – 9",shiftEvening:"مسائية 4 – 2",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
 presentDays:"أيام الحضور",absentDays:"أيام الغياب",leaveDays:"أيام الإجازة",weeklyLeaveDays:"إجازة أسبوعية",lateTimes:"مرات التأخير",totalDeducted:"إجمالي خ. تأخير",netSalary:"صافي الراتب",
@@ -138,7 +139,7 @@ salaryRules:"قواعد الراتب والخصم",graceLabel:"دقائق الس
 extractFail:"تعذّر استخراج إحداثيات من هذا الرابط. افتح الرابط وانسخ الرابط الطويل، أو الصق الإحداثيات نفسها",extractDone:"تم استخراج الموقع، اضغط حفظ الإعدادات",
 myLocationTaken:"تم أخذ موقعك الحالي، اضغط حفظ الإعدادات",setLocationFirst:"حدّد موقع العمل أولاً برابط خرائط جوجل أو موقعك الحالي",settingsSaved:"تم حفظ الإعدادات",
 trackLeave:"إجازة أو يوم راحة — التتبع متوقف",trackCheckedIn:"مسجّل الحضور — التتبع يعمل",trackCheckedOut:"انصرفت — التتبع متوقف",trackInShift:"في وقت الوردية — التتبع يعمل",trackOutside:"خارج أوقات العمل — التتبع متوقف",
-newRequestNotif:"طلب إذن جديد",newRequestBody:"{name} طلب {type} يوم {date}",yourRequestStatus:"طلبك {status}",openAppDetails:"افتح التطبيق لعرض التفاصيل",permissionWord:"إذن",reqCheckoutAwayLabel:"إذن انصراف من خارج مكان العمل",checkoutAwayReason:"طلب انصراف من على بعد {d} متر من مكان العمل (النطاق {r} متر)",checkoutAwaySent:"أنت خارج نطاق مكان العمل، فأُرسل إذن انصراف إلى المدير. سيُسجَّل الانصراف بوقت الطلب إذا وافق.",checkoutAwayPending:"إذن الانصراف بانتظار قرار المدير، وإذا وافق سيُسجَّل الانصراف بوقت الطلب {time}",checkoutAwayAlreadyPending:"أُرسل إذن الانصراف بالفعل وهو بانتظار قرار المدير",checkoutAwayDetails:"طُلب الانصراف في الساعة {time} من على بعد {d} متر من مكان العمل، وإذا قُبل سيُسجَّل الانصراف بوقت الطلب",checkoutRuleNote:"الانصراف من داخل نطاق مكان العمل فقط. إذا كان الموظف خارج النطاق وضغط انصراف، يُرسل إذن انصراف إلى المدير، وإذا وافق يُسجَّل الانصراف بوقت الطلب. الإضافي للشيفت الصباحي فقط (لا أوفرتايم للمسائي): بعد موعد نهاية الشيفت الأساسي يُحتسب ساعات كاملة فقط، أقل من ساعة بعد الشيفت لا إضافي، وساعة = ساعة إضافي.",tabChat:"المحادثة",chatTitle:" محادثة الفريق",chatPlaceholder:"اكتب رسالة للفريق…",chatSend:"إرسال",chatEmpty:"لا توجد رسائل بعد. أرسل أول رسالة للفريق ",chatTooLong:"الرسالة طويلة، الحد الأقصى 500 حرف",chatDelete:"حذف الرسالة",youWord:"أنت",reqEarlyCheckoutLabel:"إذن انصراف مبكر",earlyCheckoutReason:"طلب انصراف مبكر {dur} قبل موعد الشيفت",earlyCheckoutSent:"هذا انصراف مبكر {dur}، فأُرسل إذن إلى المدير. سيُسجَّل الانصراف بوقت الطلب إذا وافق.",earlyCheckoutPending:"إذن الانصراف المبكر بانتظار قرار المدير، وإذا وافق سيُسجَّل الانصراف بوقت الطلب {time}",earlyCheckoutAlreadyPending:"أُرسل إذن الانصراف بالفعل وهو بانتظار قرار المدير",earlyCheckoutDetails:"طُلب الانصراف في الساعة {time}، مبكراً {dur} عن موعد الشيفت ({end})",approveWithPerm:" بإذن (خصم ساعة بساعة)",approveWithoutPerm:" من غير إذن (اكتب الخصم)",earlyDedAmount:"مبلغ الخصم بالجنيه",enterDedAmount:"اكتب مبلغ الخصم أولاً",earlyPermDed:"خصم الانصراف المبكر بإذن",earlyNoPermDed:"خصم الانصراف المبكر من غير إذن",earlyDecisionPerm:"حُسب بإذن: خصم ساعة بساعة",earlyDecisionNoPerm:"حُسب من غير إذن: خصم {amt}",reqOvertimeLabel:"طلب عمل إضافي",overtimeReason:"ما زال حاضراً بعد موعد الشيفت ({end})، والعمل الإضافي بانتظار موافقة المدير",overtimePending:" العمل الإضافي بانتظار موافقة المدير، ولن يُحتسب إلا إذا وافق",overtimeApproved:" تمت الموافقة على العمل الإضافي وسيُحتسب ×1.5",overtimeRejected:" رُفض العمل الإضافي، وسُجّل الانصراف في موعد الشيفت",overtimeDetails:"ما زال حاضراً بعد موعد الشيفت ({shift} ينتهي {end}). الموافقة: يُحتسب الإضافي. الرفض: يُسجَّل الانصراف {end} ولا إضافي.",overtimeSent:"أُرسل طلب عمل إضافي إلى المدير، ولن يُحتسب إلا بموافقته",chatNote:"مجموعة واحدة للمدير وجميع الموظفين. تصل الرسائل لحظياً، ويعمل التنبيه طالما التطبيق مفتوح."},
+newRequestNotif:"طلب إذن جديد",newRequestBody:"{name} طلب {type} يوم {date}",yourRequestStatus:"طلبك {status}",openAppDetails:"افتح التطبيق لعرض التفاصيل",permissionWord:"إذن",reqCheckoutAwayLabel:"إذن انصراف من خارج مكان العمل",checkoutAwayReason:"طلب انصراف من على بعد {d} متر من مكان العمل (النطاق {r} متر)",checkoutAwaySent:"أنت خارج نطاق مكان العمل، فأُرسل إذن انصراف إلى المدير. سيُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي إذا وافق.",checkoutAwayPending:"إذن الانصراف بانتظار قرار المدير، وإذا وافق سيُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي",checkoutAwayAlreadyPending:"أُرسل إذن الانصراف بالفعل وهو بانتظار قرار المدير",checkoutAwayDetails:"طُلب الانصراف في الساعة {time} من على بعد {d} متر من مكان العمل، وإذا قُبل سيُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي",checkoutRuleNote:"الانصراف من داخل نطاق مكان العمل فقط. إذا كان الموظف خارج النطاق وضغط انصراف، يُرسل إذن انصراف إلى المدير، وإذا وافق يُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي. الإضافي للشيفت الصباحي فقط (لا أوفرتايم للمسائي): بعد موعد نهاية الشيفت الأساسي يُحتسب ساعات كاملة فقط، أقل من ساعة بعد الشيفت لا إضافي، وساعة = ساعة إضافي.",tabChat:"المحادثة",chatTitle:" محادثة الفريق",chatPlaceholder:"اكتب رسالة للفريق…",chatSend:"إرسال",chatEmpty:"لا توجد رسائل بعد. أرسل أول رسالة للفريق ",chatTooLong:"الرسالة طويلة، الحد الأقصى 500 حرف",chatDelete:"حذف الرسالة",youWord:"أنت",reqEarlyCheckoutLabel:"إذن انصراف مبكر",earlyCheckoutReason:"طلب انصراف مبكر {dur} قبل موعد الشيفت",earlyCheckoutSent:"هذا انصراف مبكر {dur}، فأُرسل إذن إلى المدير. سيُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي إذا وافق.",earlyCheckoutPending:"إذن الانصراف المبكر بانتظار قرار المدير، وإذا وافق سيُسجَّل الانصراف بموعد نهاية الشيفت الطبيعي دون عمل إضافي",earlyCheckoutAlreadyPending:"أُرسل إذن الانصراف بالفعل وهو بانتظار قرار المدير",earlyCheckoutDetails:"طُلب الانصراف في الساعة {time}، مبكراً {dur} عن موعد الشيفت ({end})",approveWithPerm:" بإذن (خصم ساعة بساعة)",approveWithoutPerm:" من غير إذن (اكتب الخصم)",earlyDedAmount:"مبلغ الخصم بالجنيه",enterDedAmount:"اكتب مبلغ الخصم أولاً",earlyPermDed:"خصم الانصراف المبكر بإذن",earlyNoPermDed:"خصم الانصراف المبكر من غير إذن",earlyDecisionPerm:"حُسب بإذن: خصم ساعة بساعة",earlyDecisionNoPerm:"حُسب من غير إذن: خصم {amt}",reqOvertimeLabel:"طلب عمل إضافي",overtimeReason:"ما زال حاضراً بعد موعد الشيفت ({end})، والعمل الإضافي بانتظار موافقة المدير",overtimePending:" العمل الإضافي بانتظار موافقة المدير، ولن يُحتسب إلا إذا وافق",overtimeApproved:" تمت الموافقة على العمل الإضافي وسيُحتسب ×1.5",overtimeRejected:" رُفض العمل الإضافي، وسُجّل الانصراف في موعد الشيفت",overtimeDetails:"ما زال حاضراً بعد موعد الشيفت ({shift} ينتهي {end}). الموافقة: يُحتسب الإضافي. الرفض: يُسجَّل الانصراف {end} ولا إضافي.",overtimeSent:"أُرسل طلب عمل إضافي إلى المدير، ولن يُحتسب إلا بموافقته",chatNote:"مجموعة واحدة للمدير وجميع الموظفين. تصل الرسائل لحظياً، ويعمل التنبيه طالما التطبيق مفتوح."},
 en:{appTitle:"WORKORA",loading:"Loading the app…",currency:"EGP",minutes:"min",hours:"h",durHour1:"hour",durHour2:"hours",durHours:"hours",durMin1:"minute",durMin2:"minutes",durMins:"minutes",durAnd:"",seconds:"sec",meter:"m",
 shiftMorning:"Morning 11 AM – 9 PM",shiftEvening:"Evening 4 PM – 2 AM",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
 presentDays:"Days present",absentDays:"Days absent",leaveDays:"Leave days",weeklyLeaveDays:"Weekly leave",lateTimes:"Late arrivals",totalDeducted:"Total deducted",netSalary:"Net salary",
@@ -183,7 +184,7 @@ salaryRules:"Salary & deduction rules",graceLabel:"Grace minutes",divisorLabel:"
 extractFail:"Couldn't extract coordinates from that link. Open the link and copy the long URL, or paste the coordinates themselves",extractDone:"Location extracted — press Save settings",
 myLocationTaken:"Your current location was taken — press Save settings",setLocationFirst:"Set the work location first via a Google Maps link or your current location",settingsSaved:"Settings saved",
 trackLeave:"Leave or day off — tracking off",trackCheckedIn:"Checked in — tracking on",trackCheckedOut:"Checked out — tracking off",trackInShift:"During shift — tracking on",trackOutside:"Outside work hours — tracking off",
-newRequestNotif:"New permission request",newRequestBody:"{name} requested {type} on {date}",yourRequestStatus:"Your request: {status}",openAppDetails:"Open the app for details",permissionWord:"permission",reqCheckoutAwayLabel:"Checkout permission from outside work",checkoutAwayReason:"Checkout requested {d} m from the workplace (radius {r} m)",checkoutAwaySent:"You are outside the workplace radius, so a checkout permission was sent to the manager. If approved, checkout will be recorded at the request time.",checkoutAwayPending:"Checkout permission is awaiting the manager. If approved, checkout will be recorded at the request time {time}",checkoutAwayAlreadyPending:"Checkout permission was already sent and is awaiting the manager",checkoutAwayDetails:"Checkout requested at {time}, {d} m from the workplace. If approved, checkout will be recorded at the request time",checkoutRuleNote:"Checkout only works inside the workplace radius. If an employee taps checkout outside it, a checkout permission goes to the manager; approval records checkout at the request time. Overtime (morning shift only; evening has none): only full hours after the scheduled shift end count — under 1 hour past shift end is no overtime, 1 hour = 1 overtime hour.",tabChat:"Chat",chatTitle:" Team chat",chatPlaceholder:"Write a message to the team…",chatSend:"Send",chatEmpty:"No messages yet. Send the first message to the team ",chatTooLong:"Message is too long — 500 characters max",chatDelete:"Delete message",youWord:"You",reqEarlyCheckoutLabel:"Early checkout permission",earlyCheckoutReason:"Early checkout requested {dur} before shift end",earlyCheckoutSent:"This is {dur} early, so a permission was sent to the manager. If approved, checkout will be recorded at the request time.",earlyCheckoutPending:"Early checkout permission is awaiting the manager. If approved, checkout will be recorded at the request time {time}",earlyCheckoutAlreadyPending:"Checkout permission was already sent and is awaiting the manager",earlyCheckoutDetails:"Checkout requested at {time}, {dur} before shift end ({end})",approveWithPerm:" With permission (hour-for-hour)",approveWithoutPerm:" Without permission (enter deduction)",earlyDedAmount:"Deduction amount (EGP)",enterDedAmount:"Enter the deduction amount first",earlyPermDed:"Early-leave deduction (with permission)",earlyNoPermDed:"Early-leave deduction (without permission)",earlyDecisionPerm:"Counted with permission: hour-for-hour deduction",earlyDecisionNoPerm:"Counted without permission: deduction {amt}",reqOvertimeLabel:"Overtime request",overtimeReason:"Still checked in after shift end ({end}); overtime awaits manager approval",overtimePending:" Overtime is awaiting manager approval and will not count unless approved",overtimeApproved:" Overtime approved and will count at ×1.5",overtimeRejected:" Overtime rejected; checkout was recorded at shift end",overtimeDetails:"Still checked in after shift end ({shift} ends {end}). Approve: overtime counts. Reject: checkout is recorded at {end} with no overtime.",overtimeSent:"Overtime request sent to the manager; it will not count unless approved",chatNote:"One group for the manager and all employees. Messages arrive in real time; notifications work while the app is open."}
+newRequestNotif:"New permission request",newRequestBody:"{name} requested {type} on {date}",yourRequestStatus:"Your request: {status}",openAppDetails:"Open the app for details",permissionWord:"permission",reqCheckoutAwayLabel:"Checkout permission from outside work",checkoutAwayReason:"Checkout requested {d} m from the workplace (radius {r} m)",checkoutAwaySent:"You are outside the workplace radius, so a checkout permission was sent to the manager. If approved, checkout will be recorded at the normal shift end with no overtime.",checkoutAwayPending:"Checkout permission is awaiting the manager. If approved, checkout will be recorded at the normal shift end with no overtime",checkoutAwayAlreadyPending:"Checkout permission was already sent and is awaiting the manager",checkoutAwayDetails:"Checkout requested at {time}, {d} m from the workplace. If approved, checkout will be recorded at the normal shift end with no overtime",checkoutRuleNote:"Checkout only works inside the workplace radius. If an employee taps checkout outside it, a checkout permission goes to the manager; approval records checkout at the normal shift end with no overtime. Overtime (morning shift only; evening has none): only full hours after the scheduled shift end count — under 1 hour past shift end is no overtime, 1 hour = 1 overtime hour.",tabChat:"Chat",chatTitle:" Team chat",chatPlaceholder:"Write a message to the team…",chatSend:"Send",chatEmpty:"No messages yet. Send the first message to the team ",chatTooLong:"Message is too long — 500 characters max",chatDelete:"Delete message",youWord:"You",reqEarlyCheckoutLabel:"Early checkout permission",earlyCheckoutReason:"Early checkout requested {dur} before shift end",earlyCheckoutSent:"This is {dur} early, so a permission was sent to the manager. If approved, checkout will be recorded at the normal shift end with no overtime.",earlyCheckoutPending:"Early checkout permission is awaiting the manager. If approved, checkout will be recorded at the normal shift end with no overtime",earlyCheckoutAlreadyPending:"Checkout permission was already sent and is awaiting the manager",earlyCheckoutDetails:"Checkout requested at {time}, {dur} before shift end ({end})",approveWithPerm:" With permission (hour-for-hour)",approveWithoutPerm:" Without permission (enter deduction)",earlyDedAmount:"Deduction amount (EGP)",enterDedAmount:"Enter the deduction amount first",earlyPermDed:"Early-leave deduction (with permission)",earlyNoPermDed:"Early-leave deduction (without permission)",earlyDecisionPerm:"Counted with permission: hour-for-hour deduction",earlyDecisionNoPerm:"Counted without permission: deduction {amt}",reqOvertimeLabel:"Overtime request",overtimeReason:"Still checked in after shift end ({end}); overtime awaits manager approval",overtimePending:" Overtime is awaiting manager approval and will not count unless approved",overtimeApproved:" Overtime approved and will count at ×1.5",overtimeRejected:" Overtime rejected; checkout was recorded at shift end",overtimeDetails:"Still checked in after shift end ({shift} ends {end}). Approve: overtime counts. Reject: checkout is recorded at {end} with no overtime.",overtimeSent:"Overtime request sent to the manager; it will not count unless approved",chatNote:"One group for the manager and all employees. Messages arrive in real time; notifications work while the app is open."}
 };
 function t(key,vars){let s=(STR[lang]&&STR[lang][key])??STR.eg[key]??key;if(vars)for(const k in vars)s=String(s).replaceAll("{"+k+"}",vars[k]);return s;}
 function locale(){return LANGS[lang].locale;}
@@ -798,10 +799,10 @@ function registerNotificationWorker(){
  const hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(!hadController)return;
-  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora64")return;sessionStorage.setItem("workora-sw-reloaded","workora64");}catch(e){}
+  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora66")return;sessionStorage.setItem("workora-sw-reloaded","workora66");}catch(e){}
   location.reload();
  },{once:true});
- return navigator.serviceWorker.register("sw.js?v=workora64",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
+ return navigator.serviceWorker.register("sw.js?v=workora66",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
 }
 function notificationButtonHTML(){
  const active=notificationsActive();
@@ -830,7 +831,7 @@ function notify(title,body,forceInApp){
  if(navigator.vibrate)navigator.vibrate([200,100,200]);
  playNotificationSound();
  if(!notificationChoice||notificationPermission()!=="granted")return;
- const options={body,icon:"icon-192.png",badge:"favicon-32.png",tag:"attendance-"+Date.now()};
+ const options={body,icon:"workora-icon-192.png",badge:"favicon-32.png",tag:"attendance-"+Date.now()};
  registerNotificationWorker().then(reg=>{
   if(reg&&reg.showNotification)return reg.showNotification(title,options);
   try{new Notification(title,options);}catch(e){}
@@ -1041,6 +1042,10 @@ function salaryHistoryFor(profile){return (cache.salaryHistory||[]).filter(h=>h.
 function salaryBasisFor(profile,month){const hist=salaryHistoryFor(profile);if(!hist.length)return Number(profile.salary)||0;const last=payrollCycleRange(month).closeDate;const seg=hist.find(h=>last>=h.effectiveFrom&&(!h.effectiveTo||last<h.effectiveTo));return seg?seg.salaryMinor/100:0;} // workora62: future first segment (Sara eff. 2026-12-27) => Dec cycle basis/base/net 0, not fallback 9000
 function baseSalaryFor(profile,month){const hist=salaryHistoryFor(profile);if(!hist.length)return Number(profile.salary)||0;const{start,end,days}=payrollCycleRange(month);let exact=0;for(const h of hist){const from=h.effectiveFrom>start?h.effectiveFrom:start;const to=!h.effectiveTo||h.effectiveTo>end?end:h.effectiveTo;if(from<to){const d=Math.round((Date.parse(to)-Date.parse(from))/86400000);exact+=h.salaryMinor/100*d/days;}}return exact;}
 function lateTierDays(totalLateMin){return totalLateMin>60?1:totalLateMin>30?0.5:totalLateMin>10?0.25:0;} // workora62 rejected late: 11-30 quarter, 31-60 half, >60 full day
+// workora65 (Mahmoud 2026-12-29 23:06 Cairo): approved early-leave
+// permission deduction applies only to permissions created from then on.
+const EARLY_PERMISSION_DEDUCTION_EFFECTIVE_AT=Date.parse("2026-12-29T23:06:00+02:00");
+function earlyPermissionDeductionApplies(r){const raw=r&&(r.createdAt??r.requestedAt);const ts=typeof raw==="number"?raw:Date.parse(raw);return Number.isFinite(ts)&&ts>=EARLY_PERMISSION_DEDUCTION_EFFECTIVE_AT;}
 function monthSummary(profile,month){
  const salary=salaryBasisFor(profile,month);const base=baseSalaryFor(profile,month);
  const divisor=Number(settings?.divisor)||30, grace=Number(settings?.grace)||10, otRate=Number(settings?.overtime)||1.5;
@@ -1096,13 +1101,14 @@ function monthSummary(profile,month){
   }
   if(att.checkOut){
    const early=Math.max(0,Math.round((w.end-new Date(att.checkOut))/60000));
-   if(early>0){
-    // قرار المدير على إذن الانصراف البدري: بإذن = خصم ساعة بساعة،
-    // من غير إذن = المبلغ اللي كتبه المدير وبيسمع في الصافي.
-    const ereq=cache.requests.find(r=>r.uid===profile.id&&r.date===dk&&r.status==="approved"&&(r.type==="checkout-early"||r.type==="checkout-away")&&(r.earlyMinutes||0)>0);
-    if(ereq&&ereq.earlyDecision==="without"){earlyMin+=early;earlyNoPermMin+=early;earlyNoPermDedAmt+=Number(ereq.deductionAmount)||0;}
-    else if(ereq){earlyMin+=early;earlyPermMin+=early;earlyPermDedAmt+=early*minPayDay;}
-    else{earlyMin+=early;earlyPermMin+=early;earlyPermDedAmt+=early*minPayDay;} // workora63 approved pre-request 'early' = بإذن, hour-for-hour deduction (like approved late)
+   const ereq=cache.requests.find(r=>r.uid===profile.id&&r.date===dk&&r.status==="approved"&&(((r.type==="checkout-early"||r.type==="checkout-away")&&(r.earlyMinutes||0)>0)||r.type==="early"));
+   // workora65 approved remote checkout stamps shift end, so its early
+   // minutes live on the request, not in att.checkOut.
+   const earlyReqMin=ereq&&ereq.type==="checkout-away"?Math.max(0,Number(ereq.earlyMinutes)||0):early;
+   if(earlyReqMin>0){
+    if(ereq&&ereq.earlyDecision==="without"){earlyMin+=earlyReqMin;earlyNoPermMin+=earlyReqMin;earlyNoPermDedAmt+=Number(ereq.deductionAmount)||0;}
+    else if(ereq){earlyMin+=earlyReqMin;earlyPermMin+=earlyReqMin;if(earlyPermissionDeductionApplies(ereq))earlyPermDedAmt+=earlyReqMin*minPayDay;} // workora65 new permissions only, no retroactive deduction
+    else{earlyMin+=earlyReqMin;earlyPermMin+=earlyReqMin;earlyPermDedAmt+=earlyReqMin*minPayDay;}
    }
    const ot=(!isManagerProfile(profile)&&overtimeCounts(profile,dk)&&(scheduleFor(profile,dk)==="morning")&&att.checkIn&&new Date(att.checkIn)<=w.end)?overtimeMinutes(w.end.getTime(),att.checkOut):0;
    otMin+=ot;otPayAmt+=ot*minPayDay*otRate;
@@ -1436,7 +1442,7 @@ function render(){
   const badge=k=>k==="requests"&&!isOwner()&&pendingCount()?`<span class="navbadge">${pendingCount()}</span>`:k==="chat"&&chatUnread()?`<span class="navbadge">${Math.min(chatUnread(),99)}${chatUnread()>99?"+":""}</span>`:"";
   const navBtn=([k,l],cls)=>`<button data-tab="${k}" class="${cls||""} ${tab===k?"active":""}" aria-current="${tab===k?"page":"false"}">${icon(TAB_ICONS[k]||"home")}<span class="navlabel">${l}</span>${badge(k)}</button>`;
   const secondary=isMgr?tabs.filter(([k])=>!PRIMARY.includes(k)):[];
-  $("#tabs").innerHTML=`<div class="brand"><img src="icon-192.png" alt="WORKORA"><div class="wordmark">WORKORA</div><div class="tagline">People. Operations. One Platform.</div></div>`
+  $("#tabs").innerHTML=`<div class="brand"><img src="${WORKORA_LOGO}" alt="WORKORA"><div class="wordmark">WORKORA</div><div class="tagline">People. Operations. One Platform.</div></div>`
     +tabs.map(t2=>navBtn(t2,isMgr&&!PRIMARY.includes(t2[0])?"nav-secondary":"")).join("")
     +(isMgr?`<button type="button" id="moreBtn" class="nav-more ${secondary.some(([k])=>k===tab)?"active":""}" aria-haspopup="true" aria-expanded="false">${icon("more")}<span class="navlabel">${t("tabMore")}</span></button>`:"");
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>navTo(b.dataset.tab));
@@ -1888,7 +1894,7 @@ async function doCheck(kind){
   if(kind==="out"){
    // الانصراف البدري (قبل معاد الشيفت في الجدول) أو من بره نطاق الشغل:
    // مش بيتنفذ مباشرة، بيتبعت إذن للمدير يختار بإذن أو من غير إذن،
-   // ولو وافق الانصراف بيتسجل بوقت الطلب، ولو رفض الموظف يفضل حاضر.
+   // ولو وافق الانصراف بيتسجل بمعاد نهاية الشيفت الطبيعي من غير أوفرتايم، ولو رفض الموظف يفضل حاضر.
    const sched=scheduleFor(myProfile,wd);
    const w=shiftWindow(myProfile,wd);
    const earlyMin=(sched==="morning"||sched==="evening")?Math.max(0,Math.round((w.end-Date.now())/60000)):0;
@@ -2363,17 +2369,42 @@ function requestItem(r,manager){
   ${(r.earlyMinutes||0)>0?`<div class="muted"> ${t("earlyCheckoutDetails",{time:fmtTime(r.requestedAt||r.createdAt),dur:fmtDuration(r.earlyMinutes),end:r.shiftEnd?fmtTime(r.shiftEnd):"—"})}</div>`:""}
   ${r.type==="overtime"?`<div class="muted"> ${t("overtimeDetails",{shift:r.shift&&SHIFTS[r.shift]?SHIFTS[r.shift].label:"—",end:r.shiftEnd?fmtTime(r.shiftEnd):"—"})}</div>`:""}
   ${r.type==="schedule-change"?`<div class="muted">${ownerT("أسبوع","Week")} ${esc(r.scheduleWeekStart||r.date||"")}: ${Object.keys(r.scheduleDays||{}).sort().map(dk=>`${dk.slice(5)} ${esc((r.previousDays||{})[dk]||"—")} ← ${esc(r.scheduleDays[dk])}`).join(" · ")}</div>`:""}
-  ${r.earlyDecision?`<div class="muted">${r.earlyDecision==="without"?t("earlyDecisionNoPerm",{amt:money(r.deductionAmount||0)}):t("earlyDecisionPerm")}</div>`:""}
+  ${r.earlyDecision?`<div class="muted">${r.earlyDecision==="without"?t("earlyDecisionNoPerm",{amt:money(r.deductionAmount||0)}):(earlyPermissionDeductionApplies(r)?t("earlyDecisionPerm"):ownerT("اتحسب بإذن من غير خصم (إذن قديم قبل قرار الخصم)","With permission, no deduction (permission predates the deduction decision)"))}</div>`:""}
+  ${r.penaltyChoice?`<div class="muted">${ownerT("جزاء رفض الانصراف البدري","Early-leave rejection penalty")}: ${{quarter:ownerT("ربع يوم","Quarter day"),half:ownerT("نص يوم","Half day"),day:ownerT("يوم","One day"),custom:ownerT("مبلغ مخصص","Custom amount")}[r.penaltyChoice]||esc(r.penaltyChoice)} · ${money(r.penaltyAmount||0)}</div>`:""}
   ${r.managerComment?`<div class="muted">${t("managerComment")}: ${esc(r.managerComment)}</div>`:""}
   ${manager&&r.status==="pending"?`
    <label>${t("yourComment")}</label><input id="c-${r.id}" placeholder="${t("commentPlaceholder")}">
-   ${(r.earlyMinutes||0)>0?`<label>${t("earlyDedAmount")}</label><input id="ded-${r.id}" type="number" inputmode="numeric" min="0">
+   ${((r.earlyMinutes||0)>0||r.type==="early"||r.type==="checkout-early")?`<label>${t("earlyDedAmount")}</label><input id="ded-${r.id}" type="number" inputmode="numeric" min="0">
    <div class="row"><button class="ok" data-approve-perm="${r.id}">${icon("check")} ${t("approveWithPerm").trim()}</button>
    <button class="danger" data-approve-noperm="${r.id}">${icon("alert")} ${t("approveWithoutPerm").trim()}</button></div>
-   <button class="secondary" data-reject="${r.id}">${t("reject")}</button>`
+   <button class="secondary" data-reject-early="${r.id}">${t("reject")}</button>`
    :`<div class="row"><button class="ok" data-approve="${r.id}">${t("approve")}</button>
    <button class="danger" data-reject="${r.id}">${t("reject")}</button></div>`}`:""}
  </div>`;
+}
+// workora65: rejecting an early-leave request opens the penalty window
+// (quarter/half/day/custom); the chosen penalty lands in payroll.
+function openEarlyPenaltyModal(req,onPick){
+ document.querySelector("#earlyPenaltyModal")?.remove();
+ const o=document.createElement("div");o.id="earlyPenaltyModal";o.className="guardoverlay";
+ const opt=(v,l)=>`<label style="display:block;margin:8px 0"><input type="radio" name="earlyPenaltyChoice" value="${v}" ${v==="quarter"?"checked":""}> ${l}</label>`;
+ o.innerHTML=`<div class="guardcard" role="alertdialog" aria-modal="true"><h3>${ownerT("جزاء رفض إذن الانصراف البدري","Early-leave rejection penalty")}</h3>
+ <p class="muted">${esc(userName(req.uid))} · ${esc(req.date||"")} — ${ownerT("اختار الجزاء وهيتسجل في المرتب","Choose the penalty; it will be recorded in payroll")}</p>
+ ${opt("quarter",ownerT("خصم ربع يوم","Quarter-day deduction"))}
+ ${opt("half",ownerT("خصم نص يوم","Half-day deduction"))}
+ ${opt("day",ownerT("خصم يوم","One-day deduction"))}
+ ${opt("custom",ownerT("مبلغ مخصص","Custom amount"))}
+ <label>${ownerT("المبلغ بالجنيه (للمخصص)","Amount in EGP (custom)")}</label><input id="earlyPenaltyAmount" type="number" inputmode="numeric" min="0">
+ <div class="row"><button class="danger" id="earlyPenaltyConfirm">${ownerT("ارفض وسجل الجزاء","Reject and record penalty")}</button>
+ <button class="secondary" id="earlyPenaltyCancel">${ownerT("إلغاء","Cancel")}</button></div></div>`;
+ document.body.appendChild(o);
+ o.querySelector("#earlyPenaltyCancel").onclick=()=>o.remove();
+ o.querySelector("#earlyPenaltyConfirm").onclick=()=>{
+  const choice=(o.querySelector("input[name=earlyPenaltyChoice]:checked")||{}).value||"quarter";
+  const amount=Number(o.querySelector("#earlyPenaltyAmount").value)||0;
+  if(choice==="custom"&&!(amount>0))return showMsg(ownerT("اكتب مبلغ الجزاء الأول","Enter the penalty amount first"),"err");
+  o.remove();onPick({penaltyChoice:choice,penaltyAmount:amount});
+ };
 }
 function viewRequests(){
  if(isOwner()&&!ownerPendingMode)return viewOwnerRequestsReference();
@@ -2383,7 +2414,7 @@ function viewRequests(){
  $("#view").innerHTML=`<div class="card"><h2>${isOwner()?ownerT("طلبات المديرين المستنية","Managers pending requests"):t("permissionRequests")}</h2>${filterHTML}
   ${list.map(r=>safeSectionHTML("request-"+r.id,()=>requestItem(r,canDecideRequest(r)))).join("")||`<p class="muted">${t("noRequestsYet")}</p>`}${listAll.length>list.length?`<p class="muted">بيظهر أحدث ${list.length} طلب من ${listAll.length}</p>`:""}</div>`;
  const rf=$("#reqFilter");if(rf)rf.onchange=()=>{reqFilter=rf.value;render();};
- const decide=async(id,status,mode)=>{
+ const decide=async(id,status,mode,penalty=null)=>{
   const comment=($("#c-"+id)||{}).value||"";
   const req=cache.requests.find(r=>r.id===id);
   let deductionAmount=0;
@@ -2391,18 +2422,34 @@ function viewRequests(){
    deductionAmount=Number(($("#ded-"+id)||{}).value);
    if(!deductionAmount||deductionAmount<=0){showMsg(t("enterDedAmount"),"err");render();return;}
   }
-  document.querySelectorAll("[data-approve],[data-approve-perm],[data-approve-noperm],[data-reject]").forEach(b=>b.disabled=true);
-  if(window.WORKORA_USE_BACKEND&&myProfile.companyId){try{await callBackend("workoraRequestDecision",{companyId:myProfile.companyId,requestId:id,decision:status,comment:comment.trim(),earlyDecision:mode||null,deductionAmount});}catch(e){showMsg(e.message||t("errGeneric"),"err");render();return;}if(req){req.status=status;req.managerComment=comment.trim();req.decidedAt=Date.now();}showMsg(status==="approved"?t("approvedMsg"):t("rejectedMsg"),"good");render();return;}
+  document.querySelectorAll("[data-approve],[data-approve-perm],[data-approve-noperm],[data-reject],[data-reject-early]").forEach(b=>b.disabled=true);
+  if(window.WORKORA_USE_BACKEND&&myProfile.companyId){try{await callBackend("workoraRequestDecision",{companyId:myProfile.companyId,requestId:id,decision:status,comment:comment.trim(),earlyDecision:mode||null,deductionAmount,penaltyChoice:penalty?penalty.penaltyChoice:null,penaltyAmount:penalty?penalty.penaltyAmount:0});}catch(e){showMsg(e.message||t("errGeneric"),"err");render();return;}if(req){req.status=status;req.managerComment=comment.trim();req.decidedAt=Date.now();}showMsg(status==="approved"?t("approvedMsg"):t("rejectedMsg"),"good");render();return;}
   const batch=db.batch();
-  batch.update(db.collection("requests").doc(id),{status,managerComment:comment.trim(),decidedAt:Date.now(),
-   earlyDecision:mode||null,deductionAmount});
+  let penaltyDoc=null;
+  if(status==="rejected"&&penalty&&req){
+   const prof=cache.users.find(u=>u.id===req.uid)||{id:req.uid,salary:0};
+   const days={quarter:0.25,half:0.5,day:1}[penalty.penaltyChoice]||null;
+   const amount=penalty.penaltyChoice==="custom"?Number(penalty.penaltyAmount)||0
+    :Math.round((salaryBasisFor(prof,payrollCycleKey(req.date))/(Number(settings?.divisor)||30)*days)*100)/100;
+   if(!(amount>0)){showMsg(ownerT("مش عارف أحسب الجزاء، راجع مرتب الموظف","Cannot compute the penalty; check the employee salary"),"err");render();return;}
+   penaltyDoc={uid:req.uid,companyId:req.companyId||myProfile.companyId||null,branchId:req.branchId||null,type:"penalty",amount,penaltyChoice:penalty.penaltyChoice,penaltyDays:days,reason:"جزاء رفض إذن انصراف بدري",date:req.date,month:payrollCycleKey(req.date),sourceRequestId:id,createdAt:Date.now(),createdBy:me.uid};
+   batch.set(db.collection("adjustments").doc("early_penalty_"+id),penaltyDoc);
+  }
+  batch.update(db.collection("requests").doc(id),{status,managerComment:comment.trim(),decidedAt:Date.now(),decidedBy:me.uid,
+   earlyDecision:mode||null,deductionAmount,earlyDeductionApplies:earlyPermissionDeductionApplies(req||{}),
+   ...(penaltyDoc?{penaltyChoice:penaltyDoc.penaltyChoice,penaltyAmount:penaltyDoc.amount,penaltyDays:penaltyDoc.penaltyDays,penaltyAdjustmentId:"early_penalty_"+id}:{})});
   if(status==="approved"&&req&&(req.type==="checkout-away"||req.type==="checkout-early")){
    // قبول إذن الانصراف بيكمل الانصراف بوقت الطلب مش وقت الموافقة
    const attRef=db.collection("attendance").doc(req.attendanceId||(req.uid+"_"+req.date));
    const snap=await attRef.get();
    if(snap.exists&&snap.data().checkIn&&!snap.data().checkOut){
-    batch.update(attRef,{checkOut:req.requestedAt||req.createdAt,outLat:req.lat??null,outLng:req.lng??null,
-     checkoutApproved:true,checkoutRequestId:id,earlyDecision:mode||null,deductionAmount,earlyMinutes:req.earlyMinutes||0});
+    const prof=cache.users.find(u=>u.id===req.uid)||{id:req.uid,shift:"morning"};
+    const end=shiftWindow(prof,req.date).end.getTime(); // workora65 remote checkout = normal shift end, no overtime
+    batch.update(attRef,{checkOut:req.type==="checkout-away"?Math.max(end,snap.data().checkIn):(req.requestedAt||req.createdAt),
+     requestedCheckoutAt:req.requestedAt||req.createdAt,
+     ...(req.type==="checkout-away"?{remoteCheckoutApproved:true,overtimeDecision:"none"}:{}),
+     outLat:req.lat??null,outLng:req.lng??null,
+     checkoutApproved:true,checkoutRequestId:id,earlyDecision:mode||null,deductionAmount,earlyMinutes:req.earlyMinutes||0,earlyDeductionApplies:earlyPermissionDeductionApplies(req)});
    }
   }
   if(req&&req.type==="overtime"){
@@ -2423,6 +2470,7 @@ function viewRequests(){
  document.querySelectorAll("[data-approve-perm]").forEach(b=>b.onclick=()=>decide(b.dataset.approvePerm,"approved","with"));
  document.querySelectorAll("[data-approve-noperm]").forEach(b=>b.onclick=()=>decide(b.dataset.approveNoperm,"approved","without"));
  document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>decide(b.dataset.reject,"rejected"));
+ document.querySelectorAll("[data-reject-early]").forEach(b=>b.onclick=()=>{const req=cache.requests.find(r=>r.id===b.dataset.rejectEarly);if(req)openEarlyPenaltyModal(req,penalty=>decide(req.id,"rejected",null,penalty));});
 }
 function viewOwnerRequestsReference(){
  const mgrs=companyManagers();const sel=mgrs.find(u=>u.id===ownerReqManagerId)||null;const mk=monthKey();
@@ -3061,7 +3109,7 @@ function isShortMapsLink(text){return /^https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl
 function viewSettings(){
  const s=settings||{};
  const owner=isOwner();
- $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora64</p></div>`+`
+ $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora66</p></div>`+`
  <div class="card">
   <h3>${t("salaryRules")}</h3>
   ${owner?"":`<p class="muted">${ownerT("إعدادات المرتب وموقع الفرع بيغيرهم الأونر بس. موقع حضورك هو موقع فرعك.","Salary settings and branch location are owner-only. Your check-in location is your branch location.")}</p>`}
