@@ -17,7 +17,7 @@ async function callBackend(name,data){
   catch(e){throw new Error(e&&e.name==="AbortError"?"الخادم اتأخر، حاول تاني":(e.message||"backend error"));}
   finally{if(timer)clearTimeout(timer);}
   const j=await res.json().catch(()=>({}));
-  if(!res.ok){const AR={"request not found":"الطلب ده مش موجود على الخادم، حدّث الصفحة وحاول تاني","request already decided":"الطلب ده اتاخد فيه قرار خلاص","other branch request":"الطلب ده بتاع فرع تاني","employee requests are decided by branch manager":"طلبات الموظفين بيقررها مدير الفرع بس، الأونر يشوفها من بيانات الموظف","decision deadline passed":"معاد القرار على الطلب ده عدى","employee not found":"الموظف ده مش موجود","sign in required":"سجل دخول الأول","branch already has a manager":"الفرع ده له مدير حاليًا، وافق على الاستبدال الأول","target branch already has a manager":"الفرع اللي اخترته له مدير حاليًا","branch not found":"الفرع ده مش موجود","manager not found":"المدير ده مش موجود","username already exists":"اسم المستخدم ده مستخدم قبل كده، اختار اسم تاني","person already in this company":"الشخص ده موجود في الشركة أصلًا","weak password":"الباسورد ضعيف، خليه 6 حروف أو أكتر","other branch employee":"الموظف ده بتاع فرع تاني","cannot change own salary":"محدش يقدر يعدل مرتبه بنفسه","manager can change salary of own branch employees only":"المدير يقدر يعدل مرتب موظفين فرعه بس","salary applies to managers and employees only":"المرتب للمديرين والموظفين بس","company owner only":"العملية دي للمالك بس","owner or branch manager only":"العملية دي للمالك أو مدير الفرع بس","effectiveFrom must be after current segment start":"تاريخ بداية المرتب الجديد قبل بداية المرتب الحالي","employee membership not found":"الموظف ده مش موجود في الشركة","salary":"اكتب مرتب صح","no active membership in this company":"الحساب ده مش مربوط بالشركة أو موقوف","cannot decide own request":"ماينفعش تقرر طلبك بنفسك، الأونر هو اللي يقرر طلباتك","cannot edit own benefits or leaves":"ماينفعش تضيف أو تمسح سلفك ومكافآتك وإجازاتك بنفسك، الأونر هو اللي يعملها","advance exceeds 25% limit":"السلفة دي عدت حد السلف 25% من المرتب، مش هتتضاف","manager edits own branch employees only":"المدير يقدر يعدل موظفين فرعه بس","owner schedule is read only":"الأونر يقدر يعدل جدول المديرين بس","schedule change needs owner approval":"تعديل الجدول بعد الرفع محتاج موافقة الأونر","target membership not found":"الشخص ده مش عضو نشط في الشركة","record not found":"السجل ده مش موجود","annual leave days must be 0-365":"رصيد الإجازة السنوية لازم يكون رقم من 0 لحد 365 يوم","cannot change own leave entitlement":"محدش يقدر يعدل رصيد إجازته بنفسه","manager can set leave entitlement of own branch employees only":"المدير يقدر يعدل رصيد إجازة موظفين فرعه بس","leave entitlement applies to managers and employees only":"رصيد الإجازة للمديرين والموظفين بس","company not found":"الشركة دي مش موجودة","branch coordinates must be together":"اكتب خط العرض وخط الطول مع بعض، أو سيبهم فاضيين","invalid branch coordinates":"الإحداثيات دي مش صح","month closed":"الشهر ده مقفول، التعديل يكون بتصحيح مرتب","payroll cycle not finished":"الشهر لسه مخلصش، القفل من يوم 26","invalid requested time":"وقت الطلب مش صح","evening shift has no overtime":"الشيفت المسائي مفيهوش أوفرتايم"};throw new Error(AR[j.error]||j.error||("backend "+res.status));}
+  if(!res.ok){const AR={"request not found":"الطلب ده مش موجود على الخادم، حدّث الصفحة وحاول تاني","request already decided":"الطلب ده اتاخد فيه قرار خلاص","other branch request":"الطلب ده بتاع فرع تاني","employee requests are decided by branch manager":"طلبات الموظفين بيقررها مدير الفرع بس، الأونر يشوفها من بيانات الموظف","decision deadline passed":"معاد القرار على الطلب ده عدى","employee not found":"الموظف ده مش موجود","sign in required":"سجل دخول الأول","branch already has a manager":"الفرع ده له مدير حاليًا، وافق على الاستبدال الأول","target branch already has a manager":"الفرع اللي اخترته له مدير حاليًا","branch not found":"الفرع ده مش موجود","manager not found":"المدير ده مش موجود","username already exists":"اسم المستخدم ده مستخدم قبل كده، اختار اسم تاني","person already in this company":"الشخص ده موجود في الشركة أصلًا","weak password":"الباسورد ضعيف، خليه 6 حروف أو أكتر","other branch employee":"الموظف ده بتاع فرع تاني","cannot change own salary":"محدش يقدر يعدل مرتبه بنفسه","manager can change salary of own branch employees only":"المدير يقدر يعدل مرتب موظفين فرعه بس","salary applies to managers and employees only":"المرتب للمديرين والموظفين بس","company owner only":"العملية دي للمالك بس","owner or branch manager only":"العملية دي للمالك أو مدير الفرع بس","effectiveFrom must be after current segment start":"تاريخ بداية المرتب الجديد قبل بداية المرتب الحالي","employee membership not found":"الموظف ده مش موجود في الشركة","salary":"اكتب مرتب صح","no active membership in this company":"الحساب ده مش مربوط بالشركة أو موقوف","cannot decide own request":"ماينفعش تقرر طلبك بنفسك، الأونر هو اللي يقرر طلباتك","cannot edit own benefits or leaves":"ماينفعش تضيف أو تمسح سلفك ومكافآتك وإجازاتك بنفسك، الأونر هو اللي يعملها","advance exceeds 25% limit":"السلفة دي عدت حد السلف 25% من المرتب، مش هتتضاف","manager edits own branch employees only":"المدير يقدر يعدل موظفين فرعه بس","owner schedule is read only":"الأونر يقدر يعدل جدول المديرين بس","schedule change needs owner approval":"تعديل الجدول بعد الرفع محتاج موافقة الأونر","target membership not found":"الشخص ده مش عضو نشط في الشركة","record not found":"السجل ده مش موجود","annual leave days must be 0-365":"رصيد الإجازة السنوية لازم يكون رقم من 0 لحد 365 يوم","cannot change own leave entitlement":"محدش يقدر يعدل رصيد إجازته بنفسه","manager can set leave entitlement of own branch employees only":"المدير يقدر يعدل رصيد إجازة موظفين فرعه بس","leave entitlement applies to managers and employees only":"رصيد الإجازة للمديرين والموظفين بس","company not found":"الشركة دي مش موجودة","branch coordinates must be together":"اكتب خط العرض وخط الطول مع بعض، أو سيبهم فاضيين","invalid branch coordinates":"الإحداثيات دي مش صح","month closed":"الشهر ده مقفول، التعديل يكون بتصحيح مرتب","annual leave balance exhausted":"رصيد الإجازة السنوية خلص، الموافقة واقفة لحد ما الرصيد يتعدل","payroll cycle not finished":"الشهر لسه مخلصش، القفل من يوم 26","invalid requested time":"وقت الطلب مش صح","evening shift has no overtime":"الشيفت المسائي مفيهوش أوفرتايم"};throw new Error(AR[j.error]||j.error||("backend "+res.status));}
   return j.result;
  }
  if(!window.firebase?.functions) throw new Error("backend not configured");
@@ -27,7 +27,8 @@ async function callBackend(name,data){
 function requireCompany(){if(window.WORKORA_USE_BACKEND&&!(myProfile&&myProfile.companyId))throw new Error(ownerT("الحساب ده مش مربوط بشركة، كلم المالك يربط الحساب الأول","Account is not linked to a company; ask the owner to link it first"));return true;}
 // workora62 helpers
 function myBranch(){return (cache.branches||[]).find(b=>b.id===(myProfile&&myProfile.branchId))||null;}
-function workLoc(){const b=myBranch();if(b&&b.location&&b.location.lat!=null&&b.location.lng!=null)return{lat:b.location.lat,lng:b.location.lng,radius:b.location.radius||50,placeName:b.name};return settings&&settings.lat!=null?settings:null;}
+function branchHasLocation(b){return !!(b&&b.location&&b.location.lat!=null&&b.location.lng!=null);}
+function workLoc(){const b=myBranch();if(b&&branchHasLocation(b))return{lat:b.location.lat,lng:b.location.lng,radius:b.location.radius||50,placeName:b.name};if(myProfile&&myProfile.branchId)return null;return settings&&settings.lat!=null?settings:null;} // workora64 branch without location: no settings fallback (rules deny self attendance there)
 async function branchRecordCall(payload){requireCompany();if(!window.WORKORA_USE_BACKEND)throw new Error(ownerT("العملية دي لازم تتم من الخادم","This operation requires the backend"));return callBackend("workoraBranchRecord",{companyId:myProfile.companyId,...payload});}
 function confirmDeleteRecord(){return confirm(ownerT("متأكد إنك عايز تمسح السجل ده؟ الحذف هيتسجل في سجل التدقيق.","Delete this record? The deletion is audited."));}
 const $=s=>document.querySelector(s);
@@ -620,10 +621,10 @@ async function syncOfflineQueue(manual){
     const snap=await getDocOrAbsent(ref);
     if(!snap.exists)
      await withTimeout(ref.set({uid:me.uid,...scope,date:item.date,checkIn:item.recordedAt,checkOut:null,manual:false,
-      inLat:item.lat,inLng:item.lng,inDistance:item.distance,offlineIn:true,
+      inLat:item.lat,inLng:item.lng,inDistance:item.distance,inAccuracy:item.accuracy||null,inGpsSuspect:!!item.gpsSuspect,inGpsSuspectReasons:item.gpsSuspectReasons||[],offlineIn:true,
       offlineInRecordedAt:item.recordedAt,offlineInUploadedAt:uploadedAt},{merge:true}));
     else if(!snap.data().checkIn) // workora63 merge-update of existing doc: no scope/date/uid
-     await withTimeout(ref.set({checkIn:item.recordedAt,inLat:item.lat,inLng:item.lng,inDistance:item.distance,offlineIn:true,
+     await withTimeout(ref.set({checkIn:item.recordedAt,inLat:item.lat,inLng:item.lng,inDistance:item.distance,inAccuracy:item.accuracy||null,inGpsSuspect:!!item.gpsSuspect,inGpsSuspectReasons:item.gpsSuspectReasons||[],offlineIn:true,
       offlineInRecordedAt:item.recordedAt,offlineInUploadedAt:uploadedAt},{merge:true}));
    }else if(item.earlyMinutes>0||item.away){
     const ref=db.collection("requests").doc("offline_"+me.uid+"_"+item.date+"_out");
@@ -632,13 +633,13 @@ async function syncOfflineQueue(manual){
      await withTimeout(ref.set({uid:me.uid,...scope,type:item.away?"checkout-away":"checkout-early",date:item.date,
       reason:item.reason||"",status:"pending",managerComment:"",createdAt:uploadedAt,
       requestedAt:item.recordedAt,distance:item.distance,lat:item.lat,lng:item.lng,
-      accuracy:item.accuracy||null,earlyMinutes:item.earlyMinutes||0,shiftEnd:item.shiftEnd||null,
+      accuracy:item.accuracy||null,gpsSuspect:!!item.gpsSuspect,gpsSuspectReasons:item.gpsSuspectReasons||[],earlyMinutes:item.earlyMinutes||0,shiftEnd:item.shiftEnd||null,
       attendanceId:me.uid+"_"+item.date,offline:true,offlineUploadedAt:uploadedAt}));
    }else{
     const ref=db.collection("attendance").doc(me.uid+"_"+item.date);
     const snap=await getDocOrAbsent(ref);
     if(snap.exists&&snap.data().checkIn&&!snap.data().checkOut) // workora63 checkout update: no companyId/branchId
-     await withTimeout(ref.set({checkOut:item.recordedAt,outLat:item.lat,outLng:item.lng,outDistance:item.distance,
+     await withTimeout(ref.set({checkOut:item.recordedAt,outLat:item.lat,outLng:item.lng,outDistance:item.distance,outAccuracy:item.accuracy||null,outGpsSuspect:!!item.gpsSuspect,outGpsSuspectReasons:item.gpsSuspectReasons||[],
       offlineOut:true,offlineOutRecordedAt:item.recordedAt,offlineOutUploadedAt:uploadedAt},{merge:true}));
     else if(!snap.exists){
      // workora63: checkout-only attendance docs are denied by rules; an
@@ -647,7 +648,7 @@ async function syncOfflineQueue(manual){
      const rsnap=await getDocOrAbsent(rref);
      if(!rsnap.exists)await withTimeout(rref.set({uid:me.uid,...scope,type:"attendance-out",date:item.date,
       reason:item.reason||"انصراف أوفلاين من غير سجل حضور",status:"pending",managerComment:"",createdAt:uploadedAt,
-      requestedAt:item.recordedAt,distance:item.distance,lat:item.lat,lng:item.lng,accuracy:item.accuracy||null,
+      requestedAt:item.recordedAt,distance:item.distance,lat:item.lat,lng:item.lng,accuracy:item.accuracy||null,gpsSuspect:!!item.gpsSuspect,gpsSuspectReasons:item.gpsSuspectReasons||[],
       attendanceId:me.uid+"_"+item.date,offline:true,offlineUploadedAt:uploadedAt}));
     }
    }
@@ -797,10 +798,10 @@ function registerNotificationWorker(){
  const hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(!hadController)return;
-  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora63")return;sessionStorage.setItem("workora-sw-reloaded","workora63");}catch(e){}
+  try{if(sessionStorage.getItem("workora-sw-reloaded")==="workora64")return;sessionStorage.setItem("workora-sw-reloaded","workora64");}catch(e){}
   location.reload();
  },{once:true});
- return navigator.serviceWorker.register("sw.js?v=workora63",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
+ return navigator.serviceWorker.register("sw.js?v=workora64",{updateViaCache:"none"}).then(reg=>{notifSwRegistration=reg;reg.update().catch(()=>{});return reg;}).catch(()=>null);
 }
 function notificationButtonHTML(){
  const active=notificationsActive();
@@ -1256,7 +1257,7 @@ function personFullHTML(u,roleLabel){
  const st=todayStatus(u);const m=membershipOf(u.id);const salary=u.salary??(m&&m.salaryCacheMinor!=null?m.salaryCacheMinor/100:null);
  return `<div class="item"><div class="personline">${avatarHTML(u,"avatar-lg")}<div><b>${esc(u.name)}</b>${suspendedBadgeHTML(u)} <span class="badge ${st.cls}">${st.badge}</span>${officialBadgeHTML(workDateFor(u))}<div class="muted">${esc(roleLabel)}${u.jobTitle?" · "+esc(u.jobTitle):""} · ${ownerT("الفرع","Branch")}: ${esc(branchName(branchOfUser(u)))}</div>
  <div class="muted">${t("username")}: ${esc(u.username||"—")} · ${t("employeeCode")}: ${esc(u.code||u.username||"—")} · ${ownerT("المرتب","Salary")}: ${salary==null?"—":money(salary)} · ${t("todayShift")}: ${shiftLabelFor(u,workDateFor(u))}</div>
- <div class="muted">${st.label}</div></div></div>${leaveBalanceHTML(u)}${summaryCards(monthSummary(u,monthKey()))}${roleOfUser(u)==="employee"?employeeRequestsHTML(u):""}${employeeStatusBtnHTML(u)}</div>`;
+ <div class="muted">${st.label}</div></div></div>${leaveBalanceHTML(u)}${summaryCards(displaySummary(u,monthKey()))}${roleOfUser(u)==="employee"?employeeRequestsHTML(u):""}${employeeStatusBtnHTML(u)}</div>`;
 }
 function scopedEmployees(){
   let emps=cache.users.filter(u=>roleOfUser(u)==="employee");
@@ -1334,10 +1335,10 @@ function viewBranches(){
   const ordered=sel?[...(mgr?[mgr]:[]),...emps.filter(u=>!mgr||u.id!==mgr.id)]:[];
   $("#view").innerHTML=`
    <div class="card"><h2>${icon("building")} ${ownerT("الفروع","Branches")}</h2>
-   ${branches.map(b=>`<div class="item attrow"><div><b>${esc(b.name||b.id)}</b><div class="muted">${branchEmployees(b.id).length} ${ownerT("موظف","employees")}${branchPhones(b).length?" · "+branchPhones(b).map(ph=>`<a href="tel:${esc(ph)}">${esc(ph)}</a>`).join(" · "):""}</div></div><button type="button" class="secondary small" data-branch-open="${esc(b.id)}">${ownerT("الموظفين","Employees")}</button></div>`).join("")||`<div class="empty">${ownerT("لسه مفيش فروع","No branches yet")}</div>`}
+   ${branches.map(b=>`<div class="item attrow"><div><b>${esc(b.name||b.id)}</b>${branchHasLocation(b)?"":` <span class="badge b-rejected">${ownerT("من غير موقع — الحضور واقف","No location — check-in paused")}</span>`}<div class="muted">${branchEmployees(b.id).length} ${ownerT("موظف","employees")}${branchPhones(b).length?" · "+branchPhones(b).map(ph=>`<a href="tel:${esc(ph)}">${esc(ph)}</a>`).join(" · "):""}</div></div><button type="button" class="secondary small" data-branch-open="${esc(b.id)}">${ownerT("الموظفين","Employees")}</button></div>`).join("")||`<div class="empty">${ownerT("لسه مفيش فروع","No branches yet")}</div>`}
    <div class="row" style="margin-top:12px"><button type="button" id="openAddBranch">${ownerT("إضافة فرع","Add branch")}</button><button type="button" class="secondary" id="openEditBranch" ${branches.length?"":"disabled"}>${ownerT("تعديل فرع","Edit branch")}</button></div>
    </div>
-   ${sel?`<div class="card"><h2>${esc(sel.name||sel.id)}</h2>${branchPhones(sel).length?`<div>${branchPhones(sel).map(ph=>`<a href="tel:${esc(ph)}">${esc(ph)}</a>`).join(" · ")}</div>`:""}${sel.location&&sel.location.lat!=null&&sel.location.lng!=null?`<div><a href="https://www.google.com/maps?q=${sel.location.lat},${sel.location.lng}" target="_blank" rel="noopener">${ownerT("لوكيشن الفرع","Branch location")}</a></div>`:""}
+   ${sel?`<div class="card"><h2>${esc(sel.name||sel.id)}</h2>${branchPhones(sel).length?`<div>${branchPhones(sel).map(ph=>`<a href="tel:${esc(ph)}">${esc(ph)}</a>`).join(" · ")}</div>`:""}${branchHasLocation(sel)?`<div><a href="https://www.google.com/maps?q=${sel.location.lat},${sel.location.lng}" target="_blank" rel="noopener">${ownerT("لوكيشن الفرع","Branch location")}</a></div>`:`<p class="msg err" style="display:block">${ownerT("الفرع ده من غير إحداثيات، محدش فيه هيعرف يسجل حضور لحد ما تضيف موقع الفرع من تعديل فرع","This branch has no coordinates; nobody there can check in until you add the branch location via Edit branch")}</p>`}
     <button type="button" class="secondary small" id="branchMapBtn">${icon("map")} ${ownerT("خريطة الفرع","Branch map")}</button>
     ${ordered.map(u=>{const open=expandedBranchEmployeeId===u.id;return `<div class="item"><button type="button" class="maprow" data-branch-emp-toggle="${esc(u.id)}" aria-expanded="${open}"><span class="personline">${avatarHTML(u)}<span class="maprow-main"><b>${esc(u.name)}</b>${suspendedBadgeHTML(u)}</span></span></button>${open?personFullHTML(u,mgr&&u.id===mgr.id?ownerT("مدير الفرع","Branch manager"):ownerT("موظف","Employee")):""}</div>`;}).join("")||`<div class="empty">${ownerT("مفيش موظفين في الفرع","No employees in branch")}</div>`}
    </div>`:""}
@@ -1678,11 +1679,11 @@ function selfPanelHTML(){
    <p class="sub">${att?(att.checkOut?t("checkedOutMsg")+" "+fmtTime(att.checkOut):t("presentMsg")+" "+fmtTime(att.checkIn)):pendIn?t("presentMsg")+" "+fmtTime(pendIn.recordedAt):t("notCheckedIn")}</p>
    ${pendList.map(x=>`<p class="muted">${icon("offline")} <span class="badge b-pending">${t("offlinePending")}</span> ${x.kind==="in"?t("checkIn"):t("checkOut")} · ${fmtTime(x.recordedAt)} ${x.distance==null?" · "+gpsErrorLabel(x.gpsError)+"، "+ownerT("مستني موافقة المدير","awaiting manager approval"):" · "+x.distance+" "+t("meter")}<br>${t("offlineSaved")}</p>`).join("")}
    ${pendList.length?`<button class="secondary" id="syncOfflineNow">${t("offlineUploadNow")}</button>${offlineSyncError?`<p class="muted" style="color:var(--danger)">${esc(offlineSyncError)}</p>`:""}`:""}
-   ${!att&&!pendIn?`<button id="checkin">${t("checkIn")}</button>`:""}
-   ${((att&&!att.checkOut)||pendIn)&&!pendOut?`<button id="checkout" class="danger" ${pendingCheckout?"disabled":""}>${pendingCheckout?t("statusPending"):t("checkOut")}</button>`:""}
+   ${!att&&!pendIn?`<button id="checkin" ${workLoc()?"":"disabled"}>${t("checkIn")}</button>`:""}
+   ${((att&&!att.checkOut)||pendIn)&&!pendOut?`<button id="checkout" class="danger" ${pendingCheckout||!workLoc()?"disabled":""}>${pendingCheckout?t("statusPending"):t("checkOut")}</button>`:""}
    ${pendingCheckout?`<p class="muted"> ${t(pendingCheckout.type==="checkout-early"?"earlyCheckoutPending":"checkoutAwayPending",{time:fmtTime(pendingCheckout.requestedAt||pendingCheckout.createdAt)})}</p>`:""}
    ${otReq?`<p class="muted"><b>${t("reqOvertimeLabel")}:</b> ${t(otReq.status==="approved"?"overtimeApproved":otReq.status==="rejected"?"overtimeRejected":"overtimePending")}</p>`:(att&&att.checkIn&&!isManagerProfile(myProfile)?`<p class="muted">${ownerT("الأوفرتايم: بيظهر طلب للمدير تلقائيًا بعد ساعة إضافية كاملة فوق الشيفت، ومش بيتحسب غير بموافقته.","Overtime: a manager request appears automatically after one full extra hour and counts only if approved.")}</p>`:"")}
-   <p class="muted" id="locInfo">${workLoc()?t("checkInOnlyWithin",{r:workLoc().radius,place:esc(workLoc().placeName||t("workplace"))}):t("managerNoLocation")}</p>
+   <p class="muted" id="locInfo">${workLoc()?t("checkInOnlyWithin",{r:workLoc().radius,place:esc(workLoc().placeName||t("workplace"))}):ownerT("فرعك لسه من غير موقع محفوظ، تسجيل الحضور واقف لحد ما الأونر يضيف إحداثيات الفرع من صفحة الفروع","Your branch has no saved location yet; check-in is paused until the owner adds the branch coordinates")}</p>
    <p class="muted">${track.ok?"":""} ${track.reason}</p>
    <button class="secondary" id="sendLoc">${isManagerLike()?ownerT("ابعت موقعي الحالي للأونر","Send my current location to the owner"):t("sendMyLocation")}</button>
    ${notificationButtonHTML()}
@@ -1695,6 +1696,7 @@ function selfPanelHTML(){
    <select id="reqType"><option value="late" ${_reqType0==="late"?"selected":""}>${t("reqLate")}</option><option value="early" ${_reqType0==="early"?"selected":""}>${ownerT("انصراف بدري (بإذن، خصم ساعة بساعة)","Early checkout (with permission, hour-for-hour deduction)")}</option><option value="leave" ${_reqType0==="leave"?"selected":""}>${t("reqLeave")}</option></select>
    <div id="reqLeaveTypeWrap" ${_reqType0==="leave"?"":"hidden"}><label>${ownerT("نوع الإجازة","Leave type")}</label>
    <select id="reqLeaveType">${[["annual",t("leaveAnnual")],["casual",t("leaveCasual")],["sick",t("leaveSick")],["unpaid",t("leaveUnpaid")]].map(([v,l])=>`<option value="${v}" ${_reqLeave0===v?"selected":""}>${l}</option>`).join("")}</select></div>
+   ${_reqType0==="leave"?leaveBalanceHTML(myProfile):""}
    <label>${t("date")}</label><input type="date" id="reqDate" value="${esc(reqDraft.date||todayKey())}">
    <label>${t("reqReason")}</label><textarea id="reqReason" placeholder="${t("writeReason")}">${esc(reqDraft.reason||"")}</textarea>
    <button id="sendReq">${t("sendRequest")}</button>
@@ -1720,6 +1722,11 @@ function bindSelfPanel(){
   try{
    requireCompany();
    if(!myProfile.branchId)throw new Error(ownerT("الحساب ده مش مربوط بفرع، كلم المالك يربط الحساب الأول","Account is not linked to a branch"));
+   if(reqDraft.type==="leave"&&(reqDraft.leaveType||"annual")==="annual"){ // workora64 balance check (server re-checks on approval)
+    const yr=String(reqDraft.date).slice(0,4),bal=leaveBalanceFor(myProfile,yr);
+    const pending=new Set((cache.requests||[]).filter(r=>r.uid===me.uid&&r.type==="leave"&&r.leaveType==="annual"&&r.status==="pending"&&String(r.date||"").startsWith(yr+"-")).map(r=>r.date));
+    if(bal.remaining-pending.size<=0)throw new Error(ownerT("رصيد إجازتك السنوية خلص السنة دي، اختار نوع إجازة تاني أو كلم المدير","Your annual leave balance is exhausted this year; pick another leave type or talk to your manager"));
+   }
    const payload={uid:me.uid,companyId:myProfile.companyId,branchId:myProfile.branchId,type:reqDraft.type,...(reqDraft.type==="leave"?{leaveType:reqDraft.leaveType||"annual"}:{}),date:reqDraft.date,reason,status:"pending",managerComment:"",createdAt:Date.now()}; // workora63 leave request w/ leaveType + chosen date
    const ref=await db.collection("requests").add(payload);
    if(!cache.requests.some(r=>r.id===ref.id))cache.requests=[{id:ref.id,...payload},...cache.requests];
@@ -1801,13 +1808,31 @@ function getPosition(){
  return new Promise((res,rej)=>{
   if(!navigator.geolocation){const e=new Error(t("noGeo"));e.gpsError="unsupported";return rej(e);}
   const attempt=(opts,retry)=>navigator.geolocation.getCurrentPosition(
-   p=>res({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy}),
+   p=>res({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,speed:p.coords.speed,heading:p.coords.heading,altitudeAccuracy:p.coords.altitudeAccuracy,fixAt:p.timestamp}),
    err=>{const kind=err&&err.code===1?"denied":err&&err.code===3?"timeout":"unavailable";
     if(retry&&(kind==="timeout"||kind==="unavailable"))return attempt({enableHighAccuracy:false,timeout:10000,maximumAge:60000},false);
     const e=new Error(t("allowLocation"));e.gpsError=kind;rej(e);},
    opts);
   attempt({enableHighAccuracy:true,timeout:15000,maximumAge:0},true);
  });
+}
+// workora64 GPS spoof detection (feasible in browser): flag implausible
+// fixes for the manager; coordinates can still be faked, so this is
+// detection, not proof. Mirrors backend gpsSuspectReasons.
+function gpsSuspectInfo(p,dist){
+ const acc=p&&p.accuracy!=null?Number(p.accuracy):null;const reasons=[];
+ if(acc==null||!Number.isFinite(acc))reasons.push("accuracy-missing");
+ else if(acc>100)reasons.push("accuracy-poor");
+ else if(acc<1)reasons.push("accuracy-too-precise");
+ if(dist!=null&&dist<2&&acc!=null&&acc<3)reasons.push("exact-branch-centre");
+ if(p&&p.speed!=null&&Number(p.speed)>15)reasons.push("speed");
+ return{suspect:reasons.length>0,reasons};
+}
+function gpsSuspectBadge(x){
+ const sus=x&&(x.gpsSuspect||x.inGpsSuspect||x.outGpsSuspect);
+ if(!sus)return"";
+ const reasons=[...(x.gpsSuspectReasons||[]),...(x.inGpsSuspectReasons||[]),...(x.outGpsSuspectReasons||[])];
+ return ` <span class="badge b-pending">${ownerT("موقع مشكوك فيه","Suspect location")}${reasons.length?" ("+esc(reasons.join(", "))+")":""}</span>`;
 }
 async function saveLocation(p){
  // workora62: scope from the authoritative membership, never a stale
@@ -1855,7 +1880,7 @@ async function doCheck(kind){
    const early0=kind==="out"&&!(approvedEarly&&!away)&&(sched0==="morning"||sched0==="evening")?Math.max(0,Math.round((w0.end-Date.now())/60000)):0;
    const reason0=[early0>0?t("earlyCheckoutReason",{dur:fmtDuration(early0)}):"",away&&kind==="out"?t("checkoutAwayReason",{d:dist,r:wl.radius}):""].filter(Boolean).join(" · ");
    const added=queueOffline({id:me.uid+"_"+wd+"_"+kind,kind,date:wd,recordedAt:Date.now(),companyId:myProfile.companyId||null,branchId:myProfile.branchId||null,
-    lat:p.lat,lng:p.lng,accuracy:p.accuracy||null,distance:dist,away:kind==="out"&&away,
+    lat:p.lat,lng:p.lng,accuracy:p.accuracy||null,distance:dist,away:kind==="out"&&away,gpsSuspect:gpsSuspectInfo(p,dist).suspect,gpsSuspectReasons:gpsSuspectInfo(p,dist).reasons,
     earlyMinutes:early0,shiftEnd:w0.end.getTime(),reason:reason0});
    render();
    return showMsg(added?t("offlineSaved"):t("offlineAlready"),"info");
@@ -1888,17 +1913,18 @@ async function doCheck(kind){
     await db.collection("requests").add({uid:me.uid,companyId:myProfile.companyId||null,branchId:myProfile.branchId||null,type:away?"checkout-away":"checkout-early",date:wd,
      reason,status:"pending",managerComment:"",
      createdAt:now,requestedAt:now,distance:dist,lat:p.lat,lng:p.lng,accuracy:p.accuracy||null,
-     earlyMinutes:earlyMin,shiftEnd:w.end.getTime(),attendanceId:me.uid+"_"+wd});
+     earlyMinutes:earlyMin,shiftEnd:w.end.getTime(),gpsSuspect:gpsSuspectInfo(p,dist).suspect,gpsSuspectReasons:gpsSuspectInfo(p,dist).reasons,attendanceId:me.uid+"_"+wd});
     await saveLocation(p);
     return showMsg(earlyMin>0?t("earlyCheckoutSent",{dur:fmtDuration(earlyMin)}):t("checkoutAwaySent"),"info");
    }
   }
   const ref=db.collection("attendance").doc(me.uid+"_"+wd);
   const nowTs=Date.now();
-  if(kind==="in"){await ref.set({uid:me.uid,companyId:myProfile.companyId||null,branchId:myProfile.branchId||null,date:wd,checkIn:nowTs,checkOut:null,manual:false,inLat:p.lat,inLng:p.lng},{merge:true});
-   upsertLocalAttendance(wd,{checkIn:nowTs,checkOut:null,manual:false,inLat:p.lat,inLng:p.lng});}
-  else{await ref.set({checkOut:nowTs,outLat:p.lat,outLng:p.lng},{merge:true}); // workora63 checkout update: no scope
-   upsertLocalAttendance(wd,{checkOut:nowTs,outLat:p.lat,outLng:p.lng});}
+  const _sus=gpsSuspectInfo(p,dist);
+  if(kind==="in"){await ref.set({uid:me.uid,companyId:myProfile.companyId||null,branchId:myProfile.branchId||null,date:wd,checkIn:nowTs,checkOut:null,manual:false,inLat:p.lat,inLng:p.lng,inDistance:dist,inAccuracy:p.accuracy||null,inGpsSuspect:_sus.suspect,inGpsSuspectReasons:_sus.reasons},{merge:true});
+   upsertLocalAttendance(wd,{checkIn:nowTs,checkOut:null,manual:false,inLat:p.lat,inLng:p.lng,inDistance:dist,inAccuracy:p.accuracy||null,inGpsSuspect:_sus.suspect,inGpsSuspectReasons:_sus.reasons});}
+  else{await ref.set({checkOut:nowTs,outLat:p.lat,outLng:p.lng,outDistance:dist,outAccuracy:p.accuracy||null,outGpsSuspect:_sus.suspect,outGpsSuspectReasons:_sus.reasons},{merge:true}); // workora63 checkout update: no scope
+   upsertLocalAttendance(wd,{checkOut:nowTs,outLat:p.lat,outLng:p.lng,outDistance:dist,outAccuracy:p.accuracy||null,outGpsSuspect:_sus.suspect,outGpsSuspectReasons:_sus.reasons});}
   render();
   await saveLocation(p);
   const otPending=kind==="out"&&overtimeRequest(me.uid,wd)&&overtimeRequest(me.uid,wd).status==="pending";
@@ -2089,7 +2115,7 @@ function viewEmployees(){
     <span class="muted maprow-sub">${u.jobTitle?esc(u.jobTitle)+" · ":""}${t("employeeCode")}: ${esc(u.code||u.username)} · ${esc(u.username)} · ${t("todayShift")}: ${shiftLabelFor(u,workDateFor(u))} · ${money(u.salary)}</span></span></span>
     ${suspendedBadgeHTML(u)}<span class="badge ${st.cls}">${st.label}</span>
    </button>
-   ${employeeDetailId===u.id?`<div id="detail-${u.id}"><div class="personline">${avatarHTML(u,"avatar-lg")}<h3>${esc(u.name)}${u.jobTitle?" · "+esc(u.jobTitle):""} · ${t("monthWord")} ${monthKey()}</h3></div>${leaveBalanceHTML(u)}${summaryCards(monthSummary(u,monthKey()))}
+   ${employeeDetailId===u.id?`<div id="detail-${u.id}"><div class="personline">${avatarHTML(u,"avatar-lg")}<h3>${esc(u.name)}${u.jobTitle?" · "+esc(u.jobTitle):""} · ${t("monthWord")} ${monthKey()}</h3></div>${leaveBalanceHTML(u)}${summaryCards(displaySummary(u,monthKey()))}
     ${isSuspended(u)?"":`<button class="small secondary" data-manual="${u.id}">${t("manualCheck")}</button>`} ${employeeStatusBtnHTML(u)}</div>`:""}`;}).join("")||`<p class="muted">${t("noEmployees")}</p>`}
  </div>
  <div class="row">
@@ -2329,7 +2355,7 @@ const STATUS_LABEL={get pending(){return t("statusPending");},get approved(){ret
 function requestItem(r,manager){
  return `<div class="item">
   <b>${esc(userName(r.uid))}</b> · ${REQ_LABEL[r.type]||esc(r.type||"—")} · ${esc(r.date||"—")}
-  <span class="badge b-${esc(r.status||"pending")}">${STATUS_LABEL[r.status]||esc(r.status||"—")}</span>
+  <span class="badge b-${esc(r.status||"pending")}">${STATUS_LABEL[r.status]||esc(r.status||"—")}</span>${gpsSuspectBadge(r)}${r.accuracy!=null?` <span class="muted">${ownerT("دقة GPS","GPS accuracy")} ${Math.round(r.accuracy)} ${t("meter")}</span>`:""}
   <div class="muted">${t("reason")}: ${esc(r.reason)}</div>
   ${r.type==="leave"&&r.leaveType?`<div class="muted">${ownerT("نوع الإجازة","Leave type")}: ${{annual:t("leaveAnnual"),casual:t("leaveCasual"),sick:t("leaveSick"),unpaid:t("leaveUnpaid"),weekly:t("leaveWeekly")}[r.leaveType]||esc(r.leaveType)}</div>`:""}
   ${(r.type==="attendance-in"||r.type==="attendance-out"||r.gpsError)?`<div class="muted">${gpsErrorLabel(r.gpsError)} · ${ownerT("وقت الطلب","Requested at")} ${fmtTime(r.requestedAt||r.createdAt)}</div>`:""}
@@ -2414,7 +2440,7 @@ function viewMyRequests(){
   ${list.map(r=>safeSectionHTML("request-"+r.id,()=>requestItem(r,false))).join("")||`<p class="muted">${t("noMyRequests")}</p>`}</div>`;
 }
 function viewMonth(){
- $("#view").innerHTML=`<div class="card"><h2>${t("myMonth")} — ${monthKey()}</h2>${myProfile.jobTitle?`<p class="sub">${t("jobTitle")}: <b>${esc(myProfile.jobTitle)}</b></p>`:""}${summaryCards(monthSummary(myProfile,monthKey()))}</div>`+leaveBalanceCardHTML(myProfile);
+ $("#view").innerHTML=`<div class="card"><h2>${t("myMonth")} — ${monthKey()}</h2>${myProfile.jobTitle?`<p class="sub">${t("jobTitle")}: <b>${esc(myProfile.jobTitle)}</b></p>`:""}${summaryCards(displaySummary(myProfile,monthKey()))}</div>`+leaveBalanceCardHTML(myProfile);
 }
 function managerOwnScheduleHTML(){
  const ws=addDays(weekStartOf(todayKey()),mgrSchedWeekOffset*7);const dates=weekDates(ws);
@@ -2467,7 +2493,7 @@ function viewMyData(){
  if(isOwner())return viewOwnerHome();
  if(!isManagerLike())return viewMonth();
  const month=monthKey();
- const summary=monthSummary(myProfile,month);
+ const summary=displaySummary(myProfile,month); // workora64 closed month shows snapshot
  const myAtt=cache.attendance.filter(a=>a.uid===me.uid&&inPayrollCycle(a.date,month)).sort((a,b)=>b.date.localeCompare(a.date));
  const myLeaves=cache.leaves.filter(l=>l.uid===me.uid).sort((a,b)=>b.date.localeCompare(a.date));
  const myAdj=cache.adjustments.filter(a=>a.uid===me.uid&&adjustmentInCycle(a,month)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -3035,7 +3061,7 @@ function isShortMapsLink(text){return /^https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl
 function viewSettings(){
  const s=settings||{};
  const owner=isOwner();
- $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora63</p></div>`+`
+ $("#view").innerHTML=accountSettingsCard()+langSettingsCard()+officialOccasionsCard()+ownerRetentionCard()+`<div class="card"><p class="muted">WORKORA workora64</p></div>`+`
  <div class="card">
   <h3>${t("salaryRules")}</h3>
   ${owner?"":`<p class="muted">${ownerT("إعدادات المرتب وموقع الفرع بيغيرهم الأونر بس. موقع حضورك هو موقع فرعك.","Salary settings and branch location are owner-only. Your check-in location is your branch location.")}</p>`}
