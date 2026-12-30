@@ -1,34 +1,83 @@
-// Service worker: تنبيهات + تخزين هيكل التطبيق عشان يفتح من غير نت.
-// workora66: logo inlined in code (mirror logo.svg was 404); shell assets below must ship in every deploy package.
-// workora64: cache bust — old shell (fixed-header CSS) must never be served again.
-const CACHE="attendance-shell-workora66";
-const SHELL=["./","index.html","app.js?v=workora66","config.js?v=workora66","manifest.webmanifest","logo.svg","workora-icon-192.png","workora-icon-512.png","workora-apple-touch-icon.png","favicon-32.png","favicon.ico"];
-self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()));
-});
-self.addEventListener("activate",event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-self.addEventListener("fetch",event=>{
-  if(event.request.method!=="GET")return;
-  const url=new URL(event.request.url);
-  const isShell=url.origin===self.location.origin&&(
-    event.request.mode==="navigate"||
-    /\/(index\.html|app\.js|config\.js|sw\.js|manifest\.webmanifest)$/.test(url.pathname));
-  // App shell: network-first with no-store so a new deploy (e.g. header CSS)
-  // reaches the phone immediately; cache is only an offline fallback.
-  const req=isShell?new Request(event.request,{cache:"no-store"}):event.request;
-  event.respondWith(
-    fetch(req).then(res=>{
-      if(isShell&&res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(event.request,copy)).catch(()=>{});}
-      return res;
-    }).catch(()=>caches.match(event.request,{ignoreSearch:true}).then(hit=>hit||caches.match("index.html")))
+// WORKORA one-link migration service worker.
+// Precaches the redirect + same-origin legacy rescue shell, then removes
+// old mirror caches. It never touches localStorage or IndexedDB, where
+// offline queues, auth persistence, and Firestore pending writes live.
+const CACHE = 'workora-one-link-v1';
+const SHELL = [
+  './',
+  'index.html',
+  '404.html',
+  'migration.js?v=one-link-1',
+  'legacy-rescue.js?v=one-link-1',
+  'manifest.webmanifest',
+  'logo.svg',
+  'workora-icon-192.png',
+  'workora-icon-512.png',
+  'workora-apple-touch-icon.png',
+  'favicon-32.png',
+  'favicon.ico',
+  'legacy/',
+  'legacy/index.html',
+  'legacy/app.js?v=workora77',
+  'legacy/config.js?v=workora77',
+  'legacy/manifest.webmanifest',
+  'legacy/logo.svg',
+  'legacy/workora-icon-192.png',
+  'legacy/workora-icon-512.png',
+  'legacy/workora-apple-touch-icon.png',
+  'legacy/favicon-32.png',
+  'legacy/favicon.ico'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
   );
 });
-self.addEventListener("notificationclick",event=>{
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isShell = event.request.mode === 'navigate' ||
+    /\/(index\.html|404\.html|app\.js|config\.js|migration\.js|legacy-rescue\.js|sw\.js|manifest\.webmanifest)$/.test(url.pathname);
+  const request = isShell ? new Request(event.request, { cache: 'no-store' }) : event.request;
+
+  event.respondWith(
+    fetch(request)
+      .then(response => {
+        if (isShell && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(async () => {
+        const hit = await caches.match(event.request, { ignoreSearch: true });
+        if (hit) return hit;
+        if (event.request.mode === 'navigate') {
+          if (url.pathname.includes('/legacy/')) {
+            return (await caches.match('legacy/index.html')) || caches.match('index.html');
+          }
+          return caches.match('index.html');
+        }
+        return Response.error();
+      })
+  );
+});
+
+self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(list=>{
-    for(const client of list){if("focus" in client)return client.focus();}
-    return clients.openWindow("./");
-  }));
+  event.waitUntil(clients.openWindow('https://attendance-app-ba9aa.web.app/'));
 });
